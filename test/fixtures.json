@@ -1,0 +1,1385 @@
+[
+  {
+    "seed": 0,
+    "published": false,
+    "win": true,
+    "voyages": [
+      {
+        "route": "TVCG",
+        "deck": "VTPGCFND",
+        "calls": [
+          [
+            1,
+            "T",
+            "timber",
+            "tt",
+            5,
+            false
+          ],
+          [
+            2,
+            "V",
+            "sell timber",
+            "t",
+            9,
+            false
+          ],
+          [
+            3,
+            "C",
+            "barrel",
+            "b",
+            9,
+            false
+          ],
+          [
+            4,
+            "G",
+            "L",
+            "b",
+            7,
+            false
+          ],
+          [
+            5,
+            "G",
+            "",
+            "b",
+            7,
+            false
+          ],
+          [
+            6,
+            "C",
+            "",
+            "b",
+            7,
+            false
+          ],
+          [
+            7,
+            "V",
+            "wine",
+            "v",
+            9,
+            false
+          ],
+          [
+            8,
+            "T",
+            "timber",
+            "tv",
+            7,
+            false
+          ]
+        ],
+        "support": [],
+        "day": 8,
+        "cash": 19,
+        "cargo": "t",
+        "charter": "L"
+      },
+      {
+        "route": "FGDL",
+        "deck": "LCTFPVGDN",
+        "calls": [
+          [
+            9,
+            "F",
+            "wool",
+            "tw",
+            17,
+            false
+          ],
+          [
+            10,
+            "G",
+            "S",
+            "tw",
+            12,
+            false
+          ],
+          [
+            11,
+            "D",
+            "sell wool",
+            "t",
+            16,
+            false
+          ],
+          [
+            12,
+            "L",
+            "wool",
+            "tw",
+            14,
+            false
+          ],
+          [
+            13,
+            "L",
+            "weave",
+            "ct",
+            13,
+            false
+          ],
+          [
+            14,
+            "D",
+            "dye",
+            "dt",
+            15,
+            false
+          ],
+          [
+            15,
+            "G",
+            "",
+            "dt",
+            15,
+            false
+          ],
+          [
+            16,
+            "F",
+            "",
+            "dt",
+            15,
+            false
+          ]
+        ],
+        "support": [
+          [
+            9,
+            "P",
+            "CT"
+          ]
+        ],
+        "day": 16,
+        "cash": 29,
+        "cargo": "t",
+        "charter": "S"
+      },
+      {
+        "route": "CNVDFSL",
+        "deck": "SVCNDTFGLP",
+        "calls": [
+          [
+            17,
+            "C",
+            "barrel",
+            "b",
+            29,
+            false
+          ],
+          [
+            18,
+            "N",
+            "timber",
+            "bt",
+            26,
+            false
+          ],
+          [
+            19,
+            "V",
+            "",
+            "bt",
+            26,
+            false
+          ],
+          [
+            20,
+            "D",
+            "",
+            "bt",
+            26,
+            true
+          ],
+          [
+            21,
+            "F",
+            "",
+            "bt",
+            26,
+            false
+          ],
+          [
+            22,
+            "S",
+            "",
+            "bt",
+            26,
+            true
+          ],
+          [
+            23,
+            "L",
+            "wool",
+            "btw",
+            24,
+            false
+          ],
+          [
+            24,
+            "L",
+            "weave",
+            "bct",
+            23,
+            false
+          ],
+          [
+            25,
+            "S",
+            "fit",
+            "br",
+            25,
+            false
+          ],
+          [
+            26,
+            "F",
+            "",
+            "br",
+            25,
+            false
+          ],
+          [
+            27,
+            "D",
+            "",
+            "br",
+            25,
+            true
+          ],
+          [
+            28,
+            "V",
+            "wine",
+            "rv",
+            25,
+            false
+          ],
+          [
+            29,
+            "N",
+            "inspect",
+            "rv",
+            28,
+            false
+          ],
+          [
+            30,
+            "C",
+            "",
+            "rv",
+            28,
+            true
+          ]
+        ],
+        "support": [],
+        "day": 30,
+        "cash": 51,
+        "cargo": "",
+        "charter": ""
+      }
+    ]
+  },
+  {
+    "seed": 148,
+    "published": false,
+    "win": false,
+    "voyages": [
+      {
+        "route": "TVCG",
+        "deck": "VTPGCFND",
+        "calls": [
+          [
+            1,
+            "T",
+            "timber",
+            "tt",
+            5,
+            false
+          ],
+          [
+            2,
+            "V",
+            "sell timber",
+            "t",
+            9,
+            false
+          ],
+          [
+            3,
+            "C",
+            "barrel",
+            "b",
+            9,
+            false
+          ],
+          [
+            4,
+            "G",
+            "L",
+            "b",
+            7,
+            false
+          ],
+          [
+            5,
+            "G",
+            "",
+            "b",
+            7,
+            false
+          ],
+          [
+            6,
+            "C",
+            "",
+            "b",
+            7,
+            false
+          ],
+          [
+            7,
+            "V",
+            "wine",
+            "v",
+            9,
+            false
+          ],
+          [
+            8,
+            "T",
+            "timber",
+            "tv",
+            7,
+            false
+          ]
+        ],
+        "support": [],
+        "day": 8,
+        "cash": 19,
+        "cargo": "t",
+        "charter": "L"
+      },
+      {
+        "route": "GTDL",
+        "deck": "LCPTGVDFN",
+        "calls": [
+          [
+            9,
+            "G",
+            "S",
+            "t",
+            14,
+            false
+          ],
+          [
+            10,
+            "T",
+            "timber",
+            "tt",
+            13,
+            false
+          ],
+          [
+            11,
+            "D",
+            "",
+            "tt",
+            13,
+            true
+          ],
+          [
+            12,
+            "L",
+            "wool",
+            "ttw",
+            11,
+            false
+          ],
+          [
+            13,
+            "L",
+            "weave",
+            "ctt",
+            10,
+            false
+          ],
+          [
+            14,
+            "D",
+            "dye",
+            "dtt",
+            12,
+            false
+          ],
+          [
+            15,
+            "T",
+            "",
+            "dtt",
+            12,
+            true
+          ],
+          [
+            16,
+            "G",
+            "sell t",
+            "dt",
+            14,
+            false
+          ]
+        ],
+        "support": [
+          [
+            8,
+            "P",
+            ""
+          ]
+        ],
+        "day": 16,
+        "cash": 28,
+        "cargo": "t",
+        "charter": "S"
+      },
+      {
+        "route": "NCFDSL",
+        "deck": "SPVNFCGTDL",
+        "calls": [
+          [
+            17,
+            "N",
+            "",
+            "t",
+            28,
+            false
+          ],
+          [
+            18,
+            "C",
+            "",
+            "t",
+            28,
+            false
+          ],
+          [
+            19,
+            "F",
+            "",
+            "t",
+            28,
+            false
+          ],
+          [
+            20,
+            "D",
+            "",
+            "t",
+            28,
+            true
+          ],
+          [
+            21,
+            "S",
+            "",
+            "t",
+            28,
+            true
+          ],
+          [
+            22,
+            "L",
+            "wool",
+            "tw",
+            26,
+            false
+          ],
+          [
+            23,
+            "L",
+            "weave",
+            "ct",
+            25,
+            false
+          ],
+          [
+            24,
+            "S",
+            "fit",
+            "r",
+            27,
+            false
+          ],
+          [
+            25,
+            "D",
+            "",
+            "r",
+            27,
+            true
+          ],
+          [
+            26,
+            "F",
+            "",
+            "r",
+            27,
+            false
+          ],
+          [
+            27,
+            "C",
+            "",
+            "r",
+            27,
+            true
+          ],
+          [
+            28,
+            "N",
+            "inspect",
+            "r",
+            30,
+            false
+          ]
+        ],
+        "support": [
+          [
+            16,
+            "P",
+            "V"
+          ]
+        ],
+        "day": 28,
+        "cash": 46,
+        "cargo": "",
+        "charter": ""
+      },
+      {
+        "route": "D",
+        "deck": "TDSFGCLVNP",
+        "calls": [
+          [
+            29,
+            "D",
+            "",
+            "",
+            46,
+            true
+          ],
+          [
+            30,
+            "D",
+            "",
+            "",
+            46,
+            true
+          ]
+        ],
+        "support": [],
+        "day": 30,
+        "cash": 46,
+        "cargo": "",
+        "charter": ""
+      }
+    ]
+  },
+  {
+    "seed": 0,
+    "published": true,
+    "win": true,
+    "voyages": [
+      {
+        "route": "TVCF",
+        "deck": "VTPGCFND",
+        "calls": [
+          [
+            1,
+            "T",
+            "timber",
+            "tt",
+            5,
+            false
+          ],
+          [
+            2,
+            "V",
+            "sell timber",
+            "t",
+            9,
+            false
+          ],
+          [
+            3,
+            "C",
+            "barrel",
+            "b",
+            9,
+            false
+          ],
+          [
+            4,
+            "F",
+            "wool",
+            "bw",
+            7,
+            false
+          ],
+          [
+            5,
+            "F",
+            "",
+            "bw",
+            7,
+            false
+          ],
+          [
+            6,
+            "C",
+            "",
+            "bw",
+            7,
+            false
+          ],
+          [
+            7,
+            "V",
+            "wine",
+            "vw",
+            9,
+            false
+          ],
+          [
+            8,
+            "T",
+            "timber",
+            "tvw",
+            7,
+            false
+          ]
+        ],
+        "support": [],
+        "day": 8,
+        "cash": 14,
+        "cargo": "tw",
+        "charter": "M"
+      },
+      {
+        "route": "FGDM",
+        "deck": "MCTFPVGDN",
+        "calls": [
+          [
+            9,
+            "F",
+            "wool",
+            "tww",
+            12,
+            false
+          ],
+          [
+            10,
+            "G",
+            "S",
+            "tww",
+            7,
+            false
+          ],
+          [
+            11,
+            "D",
+            "sell wool",
+            "tw",
+            11,
+            false
+          ],
+          [
+            12,
+            "M",
+            "weave",
+            "ct",
+            11,
+            false
+          ],
+          [
+            13,
+            "M",
+            "wool",
+            "ctw",
+            9,
+            false
+          ],
+          [
+            14,
+            "D",
+            "dye",
+            "dtw",
+            11,
+            false
+          ],
+          [
+            15,
+            "G",
+            "",
+            "dtw",
+            11,
+            false
+          ],
+          [
+            16,
+            "F",
+            "",
+            "dtw",
+            11,
+            true
+          ]
+        ],
+        "support": [
+          [
+            9,
+            "P",
+            "CT"
+          ]
+        ],
+        "day": 16,
+        "cash": 25,
+        "cargo": "tw",
+        "charter": "S"
+      },
+      {
+        "route": "NVCDFSM",
+        "deck": "SVCNDTFGMP",
+        "calls": [
+          [
+            17,
+            "N",
+            "timber",
+            "ttw",
+            22,
+            false
+          ],
+          [
+            18,
+            "V",
+            "",
+            "ttw",
+            22,
+            false
+          ],
+          [
+            19,
+            "C",
+            "barrel",
+            "btw",
+            22,
+            false
+          ],
+          [
+            20,
+            "D",
+            "",
+            "btw",
+            22,
+            false
+          ],
+          [
+            21,
+            "F",
+            "",
+            "btw",
+            22,
+            true
+          ],
+          [
+            22,
+            "S",
+            "",
+            "btw",
+            22,
+            true
+          ],
+          [
+            23,
+            "M",
+            "weave",
+            "bct",
+            22,
+            false
+          ],
+          [
+            24,
+            "M",
+            "",
+            "bct",
+            22,
+            true
+          ],
+          [
+            25,
+            "S",
+            "fit",
+            "br",
+            24,
+            false
+          ],
+          [
+            26,
+            "F",
+            "",
+            "br",
+            24,
+            false
+          ],
+          [
+            27,
+            "D",
+            "",
+            "br",
+            24,
+            true
+          ],
+          [
+            28,
+            "C",
+            "",
+            "br",
+            24,
+            false
+          ],
+          [
+            29,
+            "V",
+            "wine",
+            "rv",
+            26,
+            false
+          ],
+          [
+            30,
+            "N",
+            "inspect",
+            "rv",
+            29,
+            false
+          ]
+        ],
+        "support": [],
+        "day": 30,
+        "cash": 52,
+        "cargo": "",
+        "charter": ""
+      }
+    ]
+  },
+  {
+    "seed": 3,
+    "published": true,
+    "win": true,
+    "voyages": [
+      {
+        "route": "TVCF",
+        "deck": "VTPGCFND",
+        "calls": [
+          [
+            1,
+            "T",
+            "timber",
+            "tt",
+            5,
+            false
+          ],
+          [
+            2,
+            "V",
+            "sell timber",
+            "t",
+            9,
+            false
+          ],
+          [
+            3,
+            "C",
+            "barrel",
+            "b",
+            9,
+            false
+          ],
+          [
+            4,
+            "F",
+            "wool",
+            "bw",
+            7,
+            false
+          ],
+          [
+            5,
+            "F",
+            "",
+            "bw",
+            7,
+            false
+          ],
+          [
+            6,
+            "C",
+            "",
+            "bw",
+            7,
+            false
+          ],
+          [
+            7,
+            "V",
+            "wine",
+            "vw",
+            9,
+            false
+          ],
+          [
+            8,
+            "T",
+            "timber",
+            "tvw",
+            7,
+            false
+          ]
+        ],
+        "support": [],
+        "day": 8,
+        "cash": 14,
+        "cargo": "tw",
+        "charter": "M"
+      },
+      {
+        "route": "FDM",
+        "deck": "MVFDPTNCG",
+        "calls": [
+          [
+            9,
+            "F",
+            "wool",
+            "tww",
+            12,
+            false
+          ],
+          [
+            10,
+            "D",
+            "sell wool",
+            "tw",
+            16,
+            false
+          ],
+          [
+            11,
+            "M",
+            "weave",
+            "ct",
+            16,
+            false
+          ],
+          [
+            12,
+            "M",
+            "wool",
+            "ctw",
+            14,
+            false
+          ],
+          [
+            13,
+            "D",
+            "dye",
+            "dtw",
+            16,
+            false
+          ],
+          [
+            14,
+            "F",
+            "",
+            "dtw",
+            16,
+            true
+          ]
+        ],
+        "support": [
+          [
+            9,
+            "P",
+            "V"
+          ]
+        ],
+        "day": 14,
+        "cash": 23,
+        "cargo": "tw",
+        "charter": "S"
+      },
+      {
+        "route": "NTVFGSM",
+        "deck": "SMNTVFGPCD",
+        "calls": [
+          [
+            15,
+            "N",
+            "",
+            "tw",
+            23,
+            false
+          ],
+          [
+            16,
+            "T",
+            "timber",
+            "ttw",
+            22,
+            false
+          ],
+          [
+            17,
+            "V",
+            "sell timber",
+            "tw",
+            26,
+            false
+          ],
+          [
+            18,
+            "F",
+            "wool",
+            "tww",
+            24,
+            false
+          ],
+          [
+            19,
+            "G",
+            "",
+            "tww",
+            24,
+            false
+          ],
+          [
+            20,
+            "S",
+            "",
+            "tww",
+            24,
+            true
+          ],
+          [
+            21,
+            "M",
+            "weave",
+            "ctw",
+            24,
+            false
+          ],
+          [
+            22,
+            "M",
+            "",
+            "ctw",
+            24,
+            true
+          ],
+          [
+            23,
+            "S",
+            "fit",
+            "rw",
+            26,
+            false
+          ],
+          [
+            24,
+            "G",
+            "sell w",
+            "r",
+            29,
+            false
+          ],
+          [
+            25,
+            "F",
+            "",
+            "r",
+            29,
+            false
+          ],
+          [
+            26,
+            "V",
+            "",
+            "r",
+            29,
+            true
+          ],
+          [
+            27,
+            "T",
+            "",
+            "r",
+            29,
+            false
+          ],
+          [
+            28,
+            "N",
+            "inspect",
+            "r",
+            32,
+            false
+          ]
+        ],
+        "support": [],
+        "day": 28,
+        "cash": 48,
+        "cargo": "",
+        "charter": ""
+      }
+    ]
+  },
+  {
+    "seed": 3,
+    "published": false,
+    "win": true,
+    "voyages": [
+      {
+        "route": "TVCG",
+        "deck": "VTPGCFND",
+        "calls": [
+          [
+            1,
+            "T",
+            "timber",
+            "tt",
+            5,
+            false
+          ],
+          [
+            2,
+            "V",
+            "sell timber",
+            "t",
+            9,
+            false
+          ],
+          [
+            3,
+            "C",
+            "barrel",
+            "b",
+            9,
+            false
+          ],
+          [
+            4,
+            "G",
+            "L",
+            "b",
+            7,
+            false
+          ],
+          [
+            5,
+            "G",
+            "",
+            "b",
+            7,
+            false
+          ],
+          [
+            6,
+            "C",
+            "",
+            "b",
+            7,
+            false
+          ],
+          [
+            7,
+            "V",
+            "wine",
+            "v",
+            9,
+            false
+          ],
+          [
+            8,
+            "T",
+            "timber",
+            "tv",
+            7,
+            false
+          ]
+        ],
+        "support": [],
+        "day": 8,
+        "cash": 19,
+        "cargo": "t",
+        "charter": "L"
+      },
+      {
+        "route": "FDL",
+        "deck": "LVFDPTNCG",
+        "calls": [
+          [
+            9,
+            "F",
+            "wool",
+            "tw",
+            17,
+            false
+          ],
+          [
+            10,
+            "D",
+            "sell wool",
+            "t",
+            21,
+            false
+          ],
+          [
+            11,
+            "L",
+            "wool",
+            "tw",
+            19,
+            false
+          ],
+          [
+            12,
+            "L",
+            "weave",
+            "ct",
+            18,
+            false
+          ],
+          [
+            13,
+            "D",
+            "dye",
+            "dt",
+            20,
+            false
+          ],
+          [
+            14,
+            "F",
+            "",
+            "dt",
+            20,
+            false
+          ]
+        ],
+        "support": [
+          [
+            9,
+            "P",
+            "V"
+          ]
+        ],
+        "day": 14,
+        "cash": 27,
+        "cargo": "t",
+        "charter": "S"
+      },
+      {
+        "route": "NTVSL",
+        "deck": "SLNTVFGPCD",
+        "calls": [
+          [
+            15,
+            "N",
+            "",
+            "t",
+            27,
+            false
+          ],
+          [
+            16,
+            "T",
+            "timber",
+            "tt",
+            26,
+            false
+          ],
+          [
+            17,
+            "V",
+            "sell timber",
+            "t",
+            30,
+            false
+          ],
+          [
+            18,
+            "S",
+            "",
+            "t",
+            30,
+            true
+          ],
+          [
+            19,
+            "L",
+            "wool",
+            "tw",
+            28,
+            false
+          ],
+          [
+            20,
+            "L",
+            "weave",
+            "ct",
+            27,
+            false
+          ],
+          [
+            21,
+            "S",
+            "fit",
+            "r",
+            29,
+            false
+          ],
+          [
+            22,
+            "V",
+            "",
+            "r",
+            29,
+            true
+          ],
+          [
+            23,
+            "T",
+            "",
+            "r",
+            29,
+            false
+          ],
+          [
+            24,
+            "N",
+            "inspect",
+            "r",
+            32,
+            false
+          ]
+        ],
+        "support": [],
+        "day": 24,
+        "cash": 48,
+        "cargo": "",
+        "charter": ""
+      }
+    ]
+  }
+]
