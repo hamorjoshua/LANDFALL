@@ -455,10 +455,6 @@ article input {
   }
 }
 
-:root {
-  --ink: #133e46;
-  --accent: #116359;
-}
 .chart {
   position: relative;
   overflow: hidden;
@@ -510,12 +506,7 @@ button.port-hit:active:not(:disabled) {
 #bottom .pkg:not(.full) {
   color: var(--dim);
 }
-.itinerary {
-  font-size: 0.84rem;
-  color: var(--accent);
-  padding: 5px 0 6px;
-  line-height: 1.5;
-}
+
 .hand button {
   text-align: left;
   padding: 11px 12px;

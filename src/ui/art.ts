@@ -1,122 +1,234 @@
 import { ports, current, type State } from '../engine/index.ts'
 import { btn } from './session.ts'
 
+const short: Record<string, string> = {
+  V: 'Vineyard',
+  T: 'Timber',
+  G: 'Exchange',
+  C: 'Cooperage',
+  D: 'Dyehouse',
+  N: 'Station',
+  F: 'Fleece',
+  H: 'Home',
+  L: 'Mill',
+  M: 'Weavers',
+  S: 'Sailmaker',
+}
 const xy: Record<string, [number, number]> = {
-  H: [65, 202],
-  V: [66, 113],
-  T: [135, 51],
-  G: [222, 73],
-  C: [318, 45],
-  F: [309, 136],
-  N: [238, 190],
-  D: [149, 148],
-  L: [357, 209],
-  S: [40, 40],
-  M: [213, 124],
+  H: [62, 209],
+  S: [43, 53],
+  T: [137, 65],
+  C: [322, 56],
+  G: [223, 84],
+  V: [58, 124],
+  D: [137, 152],
+  M: [212, 127],
+  F: [307, 142],
+  N: [233, 196],
+  L: [346, 225],
 }
-const many = (n: number, fn: (i: number) => string) =>
-  Array.from({ length: n }, (_, i) => fn(i)).join('')
-const cabin = (x: number, y: number, c = '#be5231') =>
-  `<g transform="translate(${x} ${y})"><path d="M-7 0v-9L-1-15l7 6v9Z" fill="#ffedba"/><path d="M-9-8l7-8h10l5 8Z" fill="${c}"/><path d="M1-7h10v7H1Z" fill="#d89b5d"/><path d="M-4 0v-5h2v5M4-5v2m4-2v2"/></g>`
-const fir = (x: number, y: number) =>
-  `<g transform="translate(${x} ${y})"><path d="M0-26L-7-9H-4L-9-3H9L4-9H7Z" fill="#337562"/><path d="M0-15V1M0-6L-4-10M0-11L3-15"/></g>`
-const islands: Record<string, string> = {
-  H:
-    `<path d="M-14 1L-9-23H-2L2 1Z" fill="#fff1c0"/><path d="M-13-21V-29L-5-34L2-29V-21ZM-11-12H0V-7H-12Z" fill="#b43f2b"/><path fill="#ffe895" d="M-9-28H-2V-23H-9Z"/>` +
-    cabin(8, 2),
-  V:
-    `<path fill="#97a860" d="M-22-1Q-11-24 15-11L20 1Z"/>${many(7, (i) => `<path stroke="#47683e" d="M${-18 + i * 5} 0l6-10"/>`)}` +
-    cabin(4, -7),
-  T:
-    fir(-10, -1) +
-    fir(0, 2) +
-    fir(9, -1) +
-    `<path stroke="#c57840" stroke-width="4" d="M-17 0H3M-15-4H3"/>`,
-  G:
-    cabin(-12, -2) +
-    cabin(9, 1) +
-    `<path fill="#fceac0" d="M-4 0V-19H4V0M-6-18L0-32L6-18Z"/><circle cx="0" cy="-13" r="2.5" fill="#ce993b"/>`,
-  C:
-    cabin(-6, 0) +
-    `<path fill="#c68940" d="M6 0Q3-7 6-15H16Q19-7 16 0Z"/><path d="M5-12h12M5-3h12"/>`,
-  D: cabin(6, -1, '#8c4658') + `<path d="M-17-1V-20M4-20H-17M-12-19V-5H-3V-19Z" fill="#a84e68"/>`,
-  F:
-    fir(11, 0) +
-    many(
-      3,
-      (i) =>
-        `<g transform="translate(${-12 + i * 8} ${-4 + (i % 2) * 4})"><ellipse rx="5" ry="4" fill="ivory"/><circle cx="4" cy="-2" r="1.8" fill="#374038"/><path d="M-2 3v3m4-3v3"/></g>`,
-    ),
-  N: `<path fill="#e8c997" d="M-17 0V-17H-7V-10H7V-17H17V0ZM0-10V-29L14-25L0-21"/><path d="M-4 0v-6h8v6" fill="#315163"/>`,
-  M: cabin(-4, 0) + cabin(8, 2),
-  L:
-    cabin(-9, 0) +
-    `<circle cx="7" cy="-5" r="9" fill="#d0a258"/><path d="M7-14V4M-2-5H16M0-12L14 2M0 2L14-12"/>`,
-  S: `<path d="M-15 0H14L-6-27L-9-3H4Z" fill="#fff3c5"/>`,
+const berths: Record<string, [number, number]> = {
+  H: [112, 214],
+  S: [47, 71],
+  T: [138, 83],
+  C: [317, 75],
+  G: [271, 84],
+  V: [76, 143],
+  D: [134, 177],
+  M: [208, 146],
+  F: [306, 161],
+  N: [230, 216],
+  L: [302, 222],
 }
-function island(k: string, s: State) {
-  const [x, y] = xy[k]!,
-    active = current(s) === k
-  const label: Record<string, string> = {
-    V: 'Vineyard',
-    T: 'Timber',
-    G: 'Exchange',
-    C: 'Cooperage',
-    D: 'Dyehouse',
-    N: 'Station',
-    F: 'Fleece',
-    H: 'Home',
-    L: 'Mill',
-    M: 'Weavers',
-    S: 'Sailmaker',
+// Keep shipping lines over water around the eleven quays.
+const buoys: Record<string, [number, number]> = {
+  a: [89, 69],
+  b: [180, 86],
+  c: [279, 54],
+  d: [102, 105],
+  e: [84, 161],
+  f: [181, 147],
+  g: [260, 132],
+  r1: [271, 154],
+  r2: [257, 124],
+  r3: [276, 94],
+  r4: [274, 109],
+  r5: [260, 60],
+  r6: [272, 139],
+  r7: [353, 148],
+  r8: [360, 98],
+  r9: [354, 157],
+  h: [149, 207],
+  i: [168, 181],
+  j: [283, 201],
+  k: [245, 229],
+  l: [263, 102],
+  m: [99, 148],
+  n: [181, 98],
+  o: [82, 79],
+  p: [172, 226],
+  q: [315, 94],
+  r: [269, 159],
+  s: [250, 153],
+  t: [281, 172],
+  u: [269, 37],
+  v: [50, 153],
+  w: [37, 78],
+  x: [105, 121],
+  y: [98, 126],
+  z: [89, 134],
+  a1: [112, 108],
+  a2: [121, 99],
+  a3: [173, 88],
+  a4: [238, 142],
+  a5: [257, 69],
+  a6: [172, 122],
+  a7: [96, 142],
+  a8: [170, 104],
+  a9: [78, 136],
+}
+const sea = { ...berths, ...buoys }
+const shore: [number, number, number, number][] = [
+  [58, 109, 49, 24],
+  [39, 36, 40, 26],
+  [138, 42, 47, 33],
+  [220, 62, 47, 31],
+  [320, 42, 47, 25],
+  [139, 138, 45, 24],
+  [213, 112, 42, 24],
+  [308, 128, 47, 24],
+  [230, 184, 47, 24],
+  [350, 205, 45, 31],
+  [51, 203, 58, 42],
+]
+function clear(a: string, b: string) {
+  const [x, y] = sea[a]!,
+    [u, v] = sea[b]!
+  if (a === b) return false
+  return shore.every(([cx, cy, r, h]) => {
+    const dx = (u - x) / r,
+      dy = (v - y) / h,
+      x0 = (x - cx) / r,
+      y0 = (y - cy) / h
+    const t = Math.min(1, Math.max(0, -(x0 * dx + y0 * dy) / (dx * dx + dy * dy)))
+    return Math.hypot(x0 + t * dx, y0 + t * dy) > 1
+  })
+}
+const points = Object.keys(sea)
+const links = Object.fromEntries(points.map((id) => [id, points.filter((to) => clear(id, to))]))
+function course(a: string, b: string, traffic = new Set<string>()) {
+  const remaining = new Set(points)
+  const dist: Record<string, number> = { [a]: 0 },
+    parent: Record<string, string> = {}
+  while (remaining.size) {
+    const u = [...remaining].sort((i, j) => (dist[i] ?? Infinity) - (dist[j] ?? Infinity))[0]!
+    if (u === b || dist[u] === undefined) break
+    remaining.delete(u)
+    for (const v of links[u]!) {
+      if (!remaining.has(v)) continue
+      const [x, y] = sea[u]!,
+        [xx, yy] = sea[v]!
+      const busy = traffic.has([u, v].sort().join(':')) ? 4 : 1
+      const total =
+        dist[u] +
+        busy * Math.hypot(x - xx, y - yy) +
+        (v in berths && v !== b ? 60 : 1) +
+        (traffic.has(v) && v !== b ? 9 : 0)
+      if ((dist[v] ?? Infinity) > total) {
+        dist[v] = total
+        parent[v] = u
+      }
+    }
   }
-  const lit = s.hand.includes(k) && s.phase === 'out'
-  return `<g transform="translate(${x} ${y})" stroke="#343f34" stroke-linejoin="round" stroke-width="1">
- <ellipse rx="32" ry="11" fill="none" stroke="#f9f0c7" opacity=".7" stroke-dasharray="13 4 5 2"/>
- <path fill="#ecd493" d="M-29 3l7-7 9 1 8-6 18 2 4 4 9 2 3 5-13 4-12-1-8 3-19-3Z"/>
- <path fill="#8eab61" d="M-21 0Q-9-15 5-5Q17-7 23 2Q6 6-21 0Z"/>
- ${islands[k]}
- <rect x="-32" y="10" width="64" height="16" rx="3" stroke="${active ? '#752d19' : '#fceec5'}" fill="${active ? '#ab442a' : lit ? '#154850' : '#f8eacf'}"/>
- <text text-anchor="middle" y="21.5" stroke="none" font-family="Body" font-size="10.6" font-weight="780" fill="${lit || active ? '#fff9e5' : '#294548'}">${label[k]}</text></g>`
+  const line = [b]
+  while (parent[line[0]!]) line.unshift(parent[line[0]!]!)
+  if (line[0] !== a) throw new Error('Missing course ' + a + b)
+  line.slice(1).forEach((id, i) => {
+    traffic.add(id)
+    traffic.add([line[i]!, id].sort().join(':'))
+  })
+  const locations = line.map((id) => sea[id]!)
+  let path = 'M' + locations[0]!.join(',')
+  for (let i = 1; i < locations.length - 1; i++) {
+    const [x, y] = locations[i]!,
+      near = ([x2, y2]: [number, number]) => {
+        const k = Math.min(0.38, 11 / Math.hypot(x2 - x, y2 - y))
+        return [x + (x2 - x) * k, y + (y2 - y) * k].join(',')
+      }
+    path += ' L' + near(locations[i - 1]!) + ' Q' + x + ',' + y + ' ' + near(locations[i + 1]!)
+  }
+  return path + ' L' + locations[locations.length - 1]!.join(',')
 }
+const anchors: Record<string, [number, number]> = {
+  T: [136, 40],
+  S: [45, 32],
+  V: [59, 103],
+  G: [220, 61],
+  C: [318, 42],
+  D: [139, 134],
+  N: [233, 178],
+  M: [211, 112],
+  F: [310, 125],
+  L: [349, 205],
+}
+export function stamp(id: string) {
+  if (!anchors[id]) return freight('!')
+  const [x, y] = anchors[id]!
+  return `<i class="stamp" aria-hidden="true" style="--mx:${((x - 40) / 310) * 100}%;--my:${((y - 40) / 180) * 100}%"></i>`
+}
+export function freight(g: string) {
+  const i = 8 + 'twbcvdr!'.indexOf(g)
+  return `<span class="token" aria-hidden="true" style="--x:${((i % 4) * 100) / 3}%;--y:${(Math.floor(i / 4) * 100) / 3}%"></span>`
+}
+export function routeList(s: State) {
+  const list = s.phase === 'back' ? [...s.route].slice(0, s.index + 1).reverse() : [...s.route]
+  return `<div class="legs">${s.phase === 'out' ? '<b>Home</b>' : ''}${list.map((k, i) => `<span><i>${s.phase === 'back' ? s.index + 1 - i : i + 1}</i>${short[k]}${k === s.chart ? ' ✦' : ''}</span>`).join('')}${s.phase === 'back' ? '<b>Home</b>' : ''}</div>`
+}
+
 export function board(s: State) {
-  const chain = 'H' + s.route
-  const targets = Object.keys(xy).filter((k) => k === 'H' || s.cards.includes(k))
-  const position =
-    s.phase === 'home' ? 'H' : s.phase === 'back' ? s.route[s.index]! : chain.slice(-1)
-  const [x, y] = xy[position]!
-  const paths = [...chain]
-    .slice(1)
+  const journey = 'H' + s.route
+  const here = s.phase === 'home' ? 'H' : s.phase === 'back' ? s.route[s.index]! : journey.slice(-1)
+  const [sx, sy] = berths[here]!
+  const stops = [...s.route]
     .map((k, i) => {
-      const [a, b] = xy[chain[i]!]!,
-        [u, v] = xy[k]!
-      return `<path d="M${a} ${b} Q${(a + u) / 2 + 9} ${(b + v) / 2 - 13} ${u} ${v}" stroke="${s.phase === 'back' && i > s.index ? '#698e8b' : '#b0452c'}" fill="none" stroke-width="2.8" stroke-dasharray="5 3"/>`
+      const [x, y] = berths[k]!
+      const past = s.phase === 'back' && i > s.index
+      return `<g transform="translate(${x} ${y})"><circle r="6.7" fill="${past ? '#1a5060' : '#a83520'}" stroke="#fff3c8" stroke-width="1.2"/><text font-family="Body,sans-serif" font-size="9" text-anchor="middle" font-weight="850" y="3.2" fill="#fff6d5">${i + 1}</text></g>`
     })
     .join('')
-  return `<div class="chart"><svg viewBox="0 0 390 240" aria-label="Chart of the trading ports" role="img">
- <defs><pattern id="waves" width="37" height="21" patternUnits="userSpaceOnUse"><path d="M0 8q4 3 8 0t8 0m5 10q4 3 8 0t8 0" stroke="#3d8580" opacity=".34" fill="none" stroke-width=".75"/></pattern>
- <linearGradient id="ocean" x2="1" y2="1"><stop stop-color="#d8e7d4"/><stop offset=".7" stop-color="#8ec9c1"/><stop offset="1" stop-color="#78b7b3"/></linearGradient>
- <path id="shore" d="M-4 -3H95L87 6L78 5L67 15L51 12L44 19L26 21L21 40L13 42L19 64L10 75L-4 80ZM397 -6H350L358 8L382 20L366 42L380 61L374 72L392 94ZM-4 246H156L151 235L117 230L96 219L80 211L76 199L55 188L35 187L31 176L8 174L-3 155Z"/></defs>
- <rect width="390" height="240" fill="url(#ocean)"/><rect width="390" height="240" fill="url(#waves)"/>
- <g stroke="#357d7b" stroke-width=".55" opacity=".5">${many(16, (i) => `<path d="M350 175l400 0" transform="rotate(${i * 22.5} 350 175)"/>`)}</g>
- <use href="#shore" stroke="#f2eed2" fill="#c4b880" stroke-width="14" opacity=".55"/>
- <use href="#shore" stroke="#e5d8aa" stroke-width="6" fill="#789453"/>
- <use href="#shore" stroke="#615c42" fill="#a7b675"/>
- <g stroke="#36513e" stroke-width=".8">${many(8, (i) => fir(1 + i * 6, 214 + (i % 4) * 5))}</g>
- <g transform="translate(350 175)" stroke="#386963" fill="#fff4cf"><circle r="16" fill="none"/>${many(4, (i) => `<path transform="rotate(${i * 90})" d="M0-21L5 0H-5Z"/><path transform="rotate(${i * 90})" d="M0-21L5 0H0Z" fill="#386963"/>`)}</g>
- ${paths}${targets.map((k) => island(k, s)).join('')}
- <g transform="translate(${x > 320 ? x - 32 : x + 32} ${y - 6})" stroke="#55382d" stroke-width="1.35" stroke-linejoin="round">
- <path d="M-13-2H12L7 4H-8Z" fill="#a8482a"/><path d="M0-2V-25L9-23L0-20M-2-20L-12-5H-2ZM3-18L10-6H3Z" fill="#fffbda"/>
- </g></svg>${targets
-   .filter((k) => s.hand.includes(k) && s.phase === 'out' && !s.practice)
-   .map((k) =>
-     btn(
-       'select:' + k,
-       '',
-       'port-hit',
-       false,
-       `aria-label="Select ${ports[k]}" style="left:${xy[k]![0] / 3.9}%;top:${xy[k]![1] / 2.4}%"`,
-     ),
-   )
-   .join('')}</div>`
+  const traffic = new Set<string>()
+  const lines = [...s.route]
+    .map((k, i) => {
+      const path = course(journey[i]!, k, traffic)
+      const live = s.phase === 'back' ? i == s.index : i === s.route.length - 1
+      const done = s.phase === 'home' || (s.phase === 'back' && i > s.index)
+      return `<path d="${path}" stroke="${live ? '#79371e' : '#112f38'}" stroke-width="${live ? 4.2 : 3.1}" stroke-opacity="${done ? '.22' : '.86'}"/><path d="${path}" stroke="${live ? '#ffd36b' : '#fff9dd'}" opacity="${done ? '.4' : '1'}" stroke-width="${live ? 2.7 : 2.05}" stroke-dasharray="3.6 4.4"/>`
+    })
+    .join('')
+  const tags = Object.keys(xy)
+    .filter((k) => k === 'H' || s.cards.includes(k))
+    .map((k) => {
+      const [x, y] = xy[k]!,
+        open = s.hand.includes(k) && s.phase === 'out' && !s.practice
+      const paint = current(s) === k ? 'active' : open ? 'available' : k === here ? 'here' : ''
+      const style = `style="left:${x / 3.9}%;top:${y / 2.6}%"`
+      const mark = `<span>${short[k]}</span>`
+      return open
+        ? btn(
+            'select:' + k,
+            mark,
+            'port-hit ' + paint,
+            false,
+            `aria-label="Select ${ports[k]}" ${style}`,
+          )
+        : `<div class="port-tag ${paint}" ${style}>${mark}</div>`
+    })
+    .join('')
+  return `<div class="chart"><svg viewBox="0 0 390 260" role="img" aria-label="Trade chart. Moored at ${ports[here] || 'Home'}">
+ <g stroke-linecap="round" stroke-linejoin="round" fill="none">${lines}</g>${stops}
+ <g transform="translate(${sx + (here === 'L' ? -18 : 16)} ${sy + 6})" stroke="#331e16" stroke-width="1.05" stroke-linejoin="round">
+ <ellipse cx="0" cy="3" rx="13" ry="1.8" fill="#c2e6db" stroke="none"/>
+ <path d="M-12 -2H12L7 3H-8Z" fill="#cc4427"/>
+ <path d="M-1 -2V-23L8-21L-1-19M-3-19L-11-5H-3ZM1-16L10-5H1Z" fill="#fff4cb"/>
+ </g></svg>${tags}</div>`
 }

@@ -20,14 +20,15 @@ import {
   supports,
   type State,
 } from '../engine/index.ts'
-import { board as chart } from './art.ts'
+import { board as chart, freight, routeList, stamp } from './art.ts'
+import './art.css'
 const rules = `<h3>Return with £48</h3><p>Deliver wine, dyed cloth and a rig by their deadlines. In Cloth first the first two deadlines switch. The season lasts 30 days. Orders unload automatically when you dock.</p>
 <h3>Lay a route outward</h3><p>Pick a card, make its trade or pass, then refill. Each port costs one day now and another on the way back. You must dock by the earliest outstanding deadline, even if the goods are already aboard. The pilot can discard up to two more cards and refill for free.</p>
 <h3>Reverse at the farthest port</h3><p>Preview the way back before you turn. Return through the same ports in reverse, beginning with the last one you visited. Each port has a different trade on the return. Even a pass counts as a neighbor. Forced return passes advance automatically.</p>
 <h3>Make the orders</h3><p>Bring timber through the Cooperage to make a barrel, then take it back to the Vineyard. Direct from the Cooperage earns £2 extra. Weave wool at Weavers’ Wharf outward or River Mill on return. Take cloth back through the Dyehouse to dye it, or combine it with timber at the Sailmaker for a rig. Direct from a weaving port earns £2 extra. Naval Station can also fit a rig for £10 or inspect one for £3.</p>
 <h3>Build the deck</h3><p>Charter one new card per voyage. The Exchange offers £2 off with a minimum price of £1. Otherwise buy at home. A charter enters your next hand. Ship unused goods across voyages or sell at spot prices. Empty the hold only by trading.</p>`
 const hold = (cargo: string) =>
-  `<div class="hold">${Array.from({ length: 3 }, (_, i) => `<span class="pkg ${cargo[i] ? 'full' : ''}">${goods[cargo[i]!] || 'Empty'}</span>`).join('')}</div>`
+  `<div class="hold">${Array.from({ length: 3 }, (_, i) => `<span class="pkg ${cargo[i] ? 'full' : ''}">${cargo[i] ? freight(cargo[i]!) + goods[cargo[i]!] : 'Empty'}</span>`).join('')}</div>`
 function board(s: State) {
   return (
     chart(s) +
@@ -49,10 +50,6 @@ function options(s: State, verb: string) {
     })
     .join('')}</div>`
 }
-function route(s: State) {
-  const list = s.phase === 'back' ? [...s.route].slice(0, s.index + 1).reverse() : [...s.route]
-  return `<div class="itinerary">${s.phase === 'out' ? '<b>Home</b> → ' : ''}${list.map((p) => ports[p] + (p === s.chart ? ' ✦' : '')).join(' → ')}${s.phase === 'back' ? ' → <b>Home</b>' : ''}</div>`
-}
 function practice(s: State) {
   const copy = preview(s, s.plan)
   return (
@@ -62,7 +59,7 @@ function practice(s: State) {
       `Day ${copy.day} · £${copy.cash} · ${copy.phase === 'home' ? copy.result || copy.last : 'Test a trade or pass.'}`,
     ) +
     hold(copy.cargo) +
-    (copy.phase === 'home' ? '' : route(copy) + options(copy, 'try')) +
+    (copy.phase === 'home' ? '' : routeList(copy) + options(copy, 'try')) +
     `<div class="actions">${btn('back', 'Step back', '', !s.plan.length)}${go('practice', 'Close preview')}</div>`
   )
 }
@@ -99,7 +96,7 @@ function panel(s: State) {
             ? 'Connection from ' + ports[s.prev] + '.'
             : 'The farthest port is first on the way home.',
       ) +
-      route(s) +
+      routeList(s) +
       options(s, 'trade') +
       btn('?orders', 'Orders & prices', 'link')
     )
@@ -128,8 +125,8 @@ function panel(s: State) {
             ? 'Buy timber at the Quay, then sell one at the Vineyard. Keep the other for a barrel.'
             : 'Each stop costs two days. Tap a card to see your choices.',
     ) +
-    (s.route ? route(s) : '') +
-    `<div class="group two hand">${s.hand.map((k) => btn('select:' + k, `${ports[k]}<small>${actions[k]![0]}</small>`, (p === k ? 'selected ' : '') + (supports.includes(k) ? 'support' : ''))).join('')}</div>` +
+    (s.route ? routeList(s) : '') +
+    `<div class="group two hand">${s.hand.map((k) => btn('select:' + k, `${stamp(k)}<span>${ports[k]}<small>${actions[k]![0]}</small></span>`, (p === k ? 'selected ' : '') + (supports.includes(k) ? 'support' : ''))).join('')}</div>` +
     choice +
     (s.route
       ? `<div class="actions">${btn('practice', 'Preview return')}${go('turn', 'Turn · Day ' + arrival(s))}</div>`
