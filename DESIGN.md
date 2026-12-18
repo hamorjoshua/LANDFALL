@@ -2,14 +2,15 @@
 
 *Construct trade routes that profit in both directions.*
 
-**Living design · v0.1 · 18 December 2026**  
+**Design revision 0.2 · 18 December 2026**
+
 Solo · Portrait iPhone · 30 sailing days · Target 15–25 minutes
 
-> The vineyard offers £4 for your timber. Pass it by, find a cooperage farther out, and the same vineyard can fill your barrels on the way home.
+The Vineyard pays £4 for timber on the way out and fills a barrel on the way back. Visit the Timber Quay first and you can do both. Your decision is how much of the season to spend arranging that return.
 
-Every port you play reserves two days and writes one instruction for a future turn. You choose the outward route a card at a time. The ship then calls at those ports in reverse order. On the way back you control the cargo at each stop, but the itinerary is binding.
+**Start here.** Learn the reversal with [the original season](#a-season-you-can-replay). Try [a more profitable opening](#a-more-profitable-opening) from the very same hand. In [Cloth first](#cloth-first), the first two customers exchange deadlines.
 
-[Orders](#the-season) · [Turn order](#one-voyage) · [Card list](#the-cards) · [Full season](#a-season-you-can-replay) · [Development](#next-revision)
+[Orders](#the-season) · [Turn order](#one-voyage) · [Cards](#the-cards) · [Shuffle trials](#shuffle-trials)
 
 ## The season
 
@@ -23,17 +24,32 @@ Due | Order | Payment | How to make it
 20 | One dyed cloth | £14 | Weave wool into cloth, then return through the Dyehouse.
 30 | One rig | £16 | Deliver cloth and timber together to a fitting yard.
 
-**Win at home with all orders filled and at least £48 in cash by day 30.** You may keep trading after the third delivery if cash is short. A missed deadline or failure to qualify after the last home settlement loses the season. Zero cash is legal. No credit.
+**Win at home with all orders filled and at least £48 in cash by day 30.** You may keep trading after the third delivery if cash is short. A missed deadline or failure to qualify after the last home settlement loses the season. Cash can reach £0. You cannot borrow.
+
+**Why £48?** Your £6 starting cash and the three order payments of £12, £14 and £16 add up to £48. Once all three customers have paid, your other transactions must at least break even. Track your trading balance as bonuses, inspection fees and sales less purchases, conversions and charters. A ship can deliver early and still need one more voyage to cover its costs.
 
 The ship starts with seven port cards and a pilot. Deal from **V T P G C F N D**, leftmost first. Use this first voyage to teach the reversal. Later voyages use the growing deck. The exact replay below specifies the later shuffles too.
 
 ## One voyage
 
+One **call** is one visit to a port. A **stop** is the pair of calls created when you play one port card. A **voyage** includes all the stops between departure and the next home settlement. The **season day** counts completed sailing days across all voyages. Home settlements, support cards and the turn for home take no days.
+
+Phase | Player action | Time and next state
+--- | --- | ---
+Depart | Deal up to four. | Enter the outward leg with an empty route.
+Outward | Spend a support card and refill. | Same day. Stay outward.
+Outward | Add a port, trade or pass, then refill. | Spend one day. Stay outward.
+Turn | After at least one stop, set the hand aside. | Same day. Begin the return at the farthest port.
+Return | Trade or pass at the current port. | Spend one day. Move one port nearer to home or settle.
+Home | Deliver, check deadlines, then sell and check cash. | Win, lose or buy and redeal. The calendar continues.
+
 ### 1. Depart
 
 Deal four cards. The rest of the draw pile is hidden. You can inspect its remaining contents without seeing their order. The itinerary, spent pile and purchase space start empty. You must visit at least one port before turning home.
 
-From now on each sailing turn is one day. **At any outward decision, earliest home day = days already sailed + number of ports on the itinerary.** A further stop pushes that date out by two. Display that new date before the player chooses.
+**Earliest home day = completed days in the season + ports on this voyage's outward itinerary.** The first term includes every previous voyage. The second counts the return calls still owed. Adding a stop increases both by one.
+
+For example, depart after day 8 and call twice. You have completed day 10 and owe two returns, so you can dock on day 12. Another stop means day 14. If the wine due on day 10 was still outstanding, even the second outward call would have been illegal.
 
 ### 2. Take one outward turn
 
@@ -43,13 +59,13 @@ Choose one of the following actions.
 - **Call at a port.** Append it to the far end of the route and spend one day. Resolve its outward trade once or pass. Refill to four and take the next decision. A port stays on the itinerary even if you pass.
 - **Turn home.** Lock the order, set the hand aside and begin step 3. Turning costs no time. The first call back costs one day.
 
-A call is illegal if it would put the earliest home day beyond day 30 or the earliest outstanding deadline. Equality is legal. A good aboard still needs to reach home. With no legal port left, turn home after any desired support plays. Never reshuffle at sea. A short draw simply leaves a smaller hand.
+A call is illegal if it would put the earliest home day beyond day 30 or the earliest outstanding deadline. Docking exactly on the deadline is legal. An order stays outstanding until you unload it at home, even when its good is already aboard. With no legal port left, turn home after any desired support plays. Never reshuffle at sea. A short draw simply leaves a smaller hand.
 
 ### 3. Take one homeward turn
 
 Start with the **farthest port itself**. Spend one day and take its return action once or pass. Mark the port visited and move one position closer to home. Repeat until all ports have been visited twice. There is no extra crossing after the nearest port.
 
-No draws, reordering or new ports are allowed on this leg. A trade requires all inputs and enough money. Remove inputs before adding outputs and respect the three-space limit. There is no dumping cargo at sea. Even a passed call consumes its day.
+No draws, reordering or new ports are allowed on this leg. On either leg, a trade requires all inputs and enough money. Remove inputs before adding outputs and respect the three-space limit. There is no dumping cargo at sea. Even a passed call consumes its day.
 
 **Neighbor bonuses.** A port can pay £2 extra when its return trade succeeds. Look at the immediately preceding call on the homeward leg, even if you passed there. The farthest port has no previous return call. Bonuses describe a direct shipping connection and do not require tracing the origin of each good.
 
@@ -68,7 +84,7 @@ Spot price | £1 | £2 | £3 | £4 | £7 | £8 | £10
 
 ## The cards
 
-All trades are optional, one unit per activation. A sale consumes the good. A conversion replaces the listed inputs. An inspection leaves the cargo aboard.
+Each port offers at most one optional action per call. Its two calls are independent. Trading on the way out never cancels the homeward action. A sale consumes the good. A conversion replaces the listed inputs. An inspection leaves the cargo aboard.
 
 ### Starting ports
 
@@ -98,7 +114,7 @@ A | £2 | Quartermaster | Take a voucher for one free purchase of raw timber or 
 
 M, L and S are ports. X and A are support cards and follow the pilot's spending and refill procedure without discarding any extra cards. A voucher never pays for a conversion or a charter. A chart changes only the adjacency check and cannot create a predecessor if there is none.
 
-**The first purchase matters.** Only M and L can produce cloth. M processes wool on the way out, so you can weave before reaching the rig yard. L can buy and weave on the same round trip, provided the consuming port is closer to home. N lets you finish a rig without buying S, at a steep cash cost.
+**The first purchase matters.** Only M and L can produce cloth. M processes wool on the way out, so you can bring cloth back through the rig yard. L can buy and weave on the same round trip, provided the consuming port is closer to home. N lets you finish a rig without buying S, at a steep cash cost.
 
 ## A season you can replay
 
@@ -111,7 +127,7 @@ Voyage | Deck, top first | Outward route | Back at home | Hold after settlement 
 3 | SDFPCGNTMV | N S M | Day 22 | Empty | £42
 4 | TGDFPVNCMS | T G V C | Day 30 | Empty | £51
 
-### Voyage 1 · Decline the easy money
+### Voyage 1 · Learn the reversal
 
 Day | Call | Choice | Hold after call | Cash
 ---: | --- | --- | --- | ---:
@@ -125,7 +141,7 @@ Day | Call | Choice | Hold after call | Cash
 8 | Vineyard back | Fill the barrel and earn £2 from the connection. | Wine, timber, wool | £5
 8 | Home | Deliver wine for £12. Buy M for £5. | Timber, wool | £12
 
-Turning after day 2 would deliver wine on day 4. The extra two calls bought future inventory at favorable prices. Selling the barrel on day 7 would leave only one possible out-and-back stop before the deadline and no wine.
+Turning after day 2 would deliver wine on day 4. The two extra stops bought future inventory at the cost of four days. Selling the barrel on day 7 would leave only one possible out-and-back stop before the deadline and no wine.
 
 ### Voyage 2 · Pay for tomorrow's port today
 
@@ -145,19 +161,91 @@ Turning after day 2 would deliver wine on day 4. The extra two calls bought futu
 
 **A shorter finish.** After T, use P immediately with D and F. Visit V and C, leave G in hand and reverse. Make wine at V and sell it at home for £7. That wins on day 28 with £50. The extra two sailing days in the first route bought exactly £1.
 
+## A more profitable opening
+
+Use the same opening cards and return on day 8 again. Wine remains due on day 10. Sail **T → V → C → F**.
+
+Day | Trade | Cash
+---: | --- | ---:
+1 | Buy a second timber at T. | £5
+2 | Sell one timber at V. | £9
+3 | Convert the other timber to a barrel at C. | £9
+4 | Buy wool at F. | £7
+5–6 | Pass at F and C on the way home. | £7
+7 | Fill the barrel at V. Collect £2 for the direct return from C. | £9
+8 | Buy timber at T for £2. | £7
+8 | Deliver wine for £12 and buy M for £5. | £14
+
+You have the **same two goods, the same cards and two more pounds** than in the teaching route. Repeat voyages 2–4 with the same draws to finish with £23 on day 16, £44 on day 22 and **£53 on day 30**. The opening lesson is how to sell the timber and still deliver the wine.
+
+## When a pass matters
+
+The original ledger has 30 calls. Fifteen pass, but **all 15 stops trade on one leg**. Nine trade only outward and six only on return. In particular, the silent outward call at N on day 17 sets up the £3 inspection on day 22.
+
+- **Five passes are forced.** There is no hold space on days 5, 6, 13 and 14. On day 18 there is no cloth to sell at S. Advance these calls automatically while showing the reason.
+- **Ten passes decline a legal action.** For example, selling the barrel on day 7 pays £4 and strands the wine order. A legal alternative is not necessarily a difficult choice.
+- **A stop with two passes** costs two days and makes no trade. It can still reveal a useful card. Count these stops separately to discover how often the player is sailing just to draw.
+
+## Cloth first
+
+**Optional scenario.** Move the £14 dyed-cloth order to day 10 and the £12 wine order to day 20. Leave the rig, prices, cash target, deck and all other rules unchanged. Now the ship must acquire a weaving port before it can serve the first customer.
+
+Use these exact orders for a second playable season. Unmentioned actions are passes. Cargo and cash are after settlement.
+
+Day | Deck, top first | Outward route | Cargo | Cash
+---: | --- | --- | --- | ---:
+4 | VTPGCFND | G F | Timber, wool | £1
+8 | MDVTCFGNP | D M | Timber | £15
+16 | ATVCFGNDPM | T V C F | Timber, wool | £23
+22 | SNMDGVTCFPA | N S M | Empty | £43
+28 | XVTGCFNDPMSA | V T C | Empty | £51
+
+1. **Acquire the loom.** At G pay £3 for M. The refill gives C. Spend P and discard C. Call at F and buy wool for £2. Return through F and G. The charter already occupies this voyage's purchase.
+2. **Make the cloth.** Pass D, weave at M, then dye on the return through D. The direct connection earns £2. Deliver for £14 and buy the Quartermaster for £2.
+3. **Use the voucher.** Spend A before sailing. Follow the more profitable timber opening, using the voucher at F for free wool. After delivering wine, buy S for £7.
+4. **Fit the rig.** Call N and S before weaving at M. Fit the rig at S for the £2 bonus, collect £3 at N and deliver for £16. Buy X for £1.
+5. **Use the chart.** Pass V, buy timber at T and spend X to mark T. Make the barrel at C. Return through C and T, spending both days. At V ignore T for the connection only, collect £2 and fill the barrel. Sell the wine at home for £7.
+
+The chart costs £1 to recover a £2 connection. The Quartermaster breaks even on this route. These turns check the cards' timing. To assess their value, compare a route that keeps the purchase space free.
+
+## Shuffle trials
+
+Each row tests the same **10,000 season seeds** with the standard wine-first orders and a fixed first voyage. These are completion rates for one trading plan. The player abandons a blocked route instead of trying a different industry, charter or deadline strategy.
+
+First route | Pilot | Wins | Stopped for time | Finished below £48
+--- | --- | ---: | ---: | ---:
+V C T F | Unused | 481 | 8,655 | 864
+V C T F | Used to search | 3,058 | 5,002 | 1,940
+T V C F | Unused | 1,064 | 8,655 | 281
+T V C F | Used to search | 4,696 | 5,002 | 302
+
+With the pilot active the better opening rescued 1,638 finishes. In the 4,696 successful seasons, **6,681 of 65,563 stops (10.2%)** had no trade on either leg. The fixed replay hides that problem. The next design test should target the cost of finding a missing port.
+
+<details>
+<summary>How to repeat the voyage comparison</summary>
+
+Use Python 3.12 and reset a `random.Random` instance for each integer seed from 0 through 9,999 per strategy. Use VTPGCFND as the old card order before the first home shuffle. On later shuffles sort the old card IDs alphabetically first. Shuffle in place, then put the new purchase on top. Draw from the left. Read the hand in deal order, appending refills. No hidden cards inform choices.
+
+- Voyage 1 uses the selected ledger and buys M. On voyage 2 hold D and M for the last two calls out. Use G if possible for S at £5, otherwise buy S at home. Weave at M, buy replacement wool there on return, then dye at D.
+- Voyage 3 ends outward with S then M. Weave, fit the rig and, if N was visited earlier, collect its inspection. Voyage 4 must buy timber at T before the final V then C pair. Make wine on return and sell at G if visited, otherwise at home.
+- The preferred extra ports are G, N and G on voyages 2, 3 and 4 respectively. When the pair is ready and any required timber has been bought, play the preferred extra first if it is in hand and time permits. On voyage 4 do this only below £40. Play the pair and turn.
+- While waiting for the pair or timber, spend P if enabled and available. Discard up to two other cards from the left, protecting the pair, the preferred extra and any required T. Otherwise call T first if required, then prefer the extra, then the leftmost non-pair port. Leave a disabled P in hand. Pass on unused actions.
+- Stop when the required calls cannot fit before the next deadline or when the fourth voyage fails to reach £48. No purchase beyond M and S. Successful voyages were checked against the cargo, calendar and cash rules.
+
+</details>
+
 ## Playing on iPhone
 
 Show a vertical itinerary with home at the bottom. Each card displays the outbound transaction on one side and the waiting return transaction on the other. Keep cargo slots, cash, the next order, current day and earliest home day fixed. A long route scrolls under these controls.
 
-Tap a prospective stop to preview both neighbors, the projected date and any blocked trade. Let the player inspect a dry run of the visible return route before committing. Never expose the next draw through that preview. On return, move the ship down the same column. Pause for a trade or an explicit pass. Fast-forward consecutive calls with no legal trade.
+Tap a prospective stop to preview both neighbors, the projected date and any blocked trade. Let the player inspect a dry run of the visible return route before committing. Never expose the next draw through that preview. On return, move the ship down the same column. A forced pass still spends its day and counts as a neighbor. Show a brief reason and allow inspection in the log. Pause when a legal trade can be accepted or declined. Never auto-select an outward port.
 
 Save the day, leg, itinerary, return position, remaining deck order, hand, spent pile, money, hold, market, purchases, support effects, order flags and shuffle state after each decision. A resumed voyage must never pay a port twice.
 
-## Next revision
+## What to test next
 
-**v0.1 · 18 December 2026.** The replay establishes a legal four-voyage finish. The £48 target, starting order and prices are initial test values. The voyage length and frequency of viable alternative routes still need playtests.
+**Try a change in pacing first.** Using the same deck orders, compare manual advancement with skipping only forced passes. The day 8, 16, 22 and 30 ledgers must match. Record optional trades declined, forced advances and stops with no transaction separately. The last figure measures a different problem from unnecessary taps.
 
-- **First test.** Replay the ledger. Spend P to expose C before sailing, visit C before V and check that the same wine now earns no connection bonus. Test day 10 deadlines with and without wine aboard.
-- **Second test.** Compare M and L across the same later shuffles. Track wasted days, calls made only to draw and time spent without a meaningful choice on the return. Check how often an early S purchase beats emergency fitting at N.
-- **Watch for an exploit.** Try repeated short voyages for guaranteed draws and spot profits. If they dominate, test a one-day turnaround cost and recalculate every deadline before adopting it.
-- **Revision record.** Keep the current rules above. Append the date, the route that exposed a problem, the changed rule and the replay result. Preserve a new reference voyage whenever a rule invalidates this ledger.
+**Then compare ways to search.** Hold the opening and the orders constant. Compare the pilot with one free exchange of a single hand card per voyage. Track empty stops, deadlines missed and whether the pilot is still worth keeping. Leave the clock and £48 target alone for this comparison.
+
+**Revision 0.2.** Made the cumulative day count and delivery check explicit. Added the £53 standard finish, an alternative order schedule using A and X, and evidence on passes. Both original finishes remain reproducible.
