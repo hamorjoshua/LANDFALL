@@ -1,0 +1,253 @@
+{
+  "plans": {
+    "TVCF": {
+      "cash_on_wins": {
+        "48": 403,
+        "49": 201,
+        "50": 290,
+        "51": 98,
+        "52": 53,
+        "53": 19
+      },
+      "day_on_wins": {
+        "24": 80,
+        "26": 144,
+        "28": 292,
+        "30": 548
+      },
+      "distinct_second_routes_on_wins": 83,
+      "distinct_third_routes_on_wins": 90,
+      "empty_stops_on_wins": 2075,
+      "example_seeds": {
+        "cash": 15,
+        "time on voyage 2": 9,
+        "time on voyage 3": 0,
+        "time on voyage 4": 1,
+        "win": 18
+      },
+      "outcomes": {
+        "cash": 281,
+        "time on voyage 2": 1283,
+        "time on voyage 3": 843,
+        "time on voyage 4": 6529,
+        "win": 1064
+      },
+      "stops_on_wins": 15140,
+      "voyages_on_wins": {
+        "4": 1064
+      }
+    },
+    "TVCF pilot": {
+      "cash_on_wins": {
+        "48": 1205,
+        "49": 680,
+        "50": 1352,
+        "51": 595,
+        "52": 555,
+        "53": 309
+      },
+      "day_on_wins": {
+        "24": 480,
+        "26": 973,
+        "28": 1491,
+        "30": 1752
+      },
+      "distinct_second_routes_on_wins": 114,
+      "distinct_third_routes_on_wins": 182,
+      "empty_stops_on_wins": 6681,
+      "example_seeds": {
+        "cash": 7,
+        "time on voyage 3": 256,
+        "time on voyage 4": 0,
+        "win": 3
+      },
+      "outcomes": {
+        "cash": 302,
+        "time on voyage 3": 75,
+        "time on voyage 4": 4927,
+        "win": 4696
+      },
+      "stops_on_wins": 65563,
+      "voyages_on_wins": {
+        "4": 4696
+      }
+    },
+    "VCTF": {
+      "cash_on_wins": {
+        "48": 311,
+        "49": 98,
+        "50": 53,
+        "51": 19
+      },
+      "day_on_wins": {
+        "24": 25,
+        "26": 71,
+        "28": 126,
+        "30": 259
+      },
+      "distinct_second_routes_on_wins": 41,
+      "distinct_third_routes_on_wins": 63,
+      "empty_stops_on_wins": 782,
+      "example_seeds": {
+        "cash": 15,
+        "time on voyage 2": 9,
+        "time on voyage 3": 0,
+        "time on voyage 4": 1,
+        "win": 29
+      },
+      "outcomes": {
+        "cash": 864,
+        "time on voyage 2": 1283,
+        "time on voyage 3": 843,
+        "time on voyage 4": 6529,
+        "win": 481
+      },
+      "stops_on_wins": 6872,
+      "voyages_on_wins": {
+        "4": 481
+      }
+    },
+    "VCTF pilot": {
+      "cash_on_wins": {
+        "48": 1599,
+        "49": 595,
+        "50": 555,
+        "51": 309
+      },
+      "day_on_wins": {
+        "24": 119,
+        "26": 551,
+        "28": 1005,
+        "30": 1383
+      },
+      "distinct_second_routes_on_wins": 78,
+      "distinct_third_routes_on_wins": 160,
+      "empty_stops_on_wins": 3933,
+      "example_seeds": {
+        "cash": 6,
+        "time on voyage 3": 256,
+        "time on voyage 4": 0,
+        "win": 3
+      },
+      "outcomes": {
+        "cash": 1940,
+        "time on voyage 3": 75,
+        "time on voyage 4": 4927,
+        "win": 3058
+      },
+      "stops_on_wins": 43406,
+      "voyages_on_wins": {
+        "4": 3058
+      }
+    },
+    "planner": {
+      "cash_on_wins": {
+        "48": 4217,
+        "49": 1459,
+        "50": 1346,
+        "51": 1269,
+        "52": 908,
+        "53": 374,
+        "54": 208,
+        "55": 44
+      },
+      "day_on_wins": {
+        "22": 620,
+        "24": 2518,
+        "26": 3417,
+        "28": 2229,
+        "30": 1041
+      },
+      "distinct_second_routes_on_wins": 51,
+      "distinct_third_routes_on_wins": 426,
+      "empty_stops_on_wins": 4699,
+      "example_seeds": {
+        "blocked rig": 1787,
+        "cash": 148,
+        "win": 0
+      },
+      "outcomes": {
+        "blocked rig": 14,
+        "cash": 161,
+        "win": 9825
+      },
+      "paired": {
+        "cash -> cash": 5,
+        "cash -> win": 297,
+        "time on voyage 3 -> blocked rig": 11,
+        "time on voyage 3 -> cash": 7,
+        "time on voyage 3 -> win": 57,
+        "time on voyage 4 -> blocked rig": 3,
+        "time on voyage 4 -> cash": 114,
+        "time on voyage 4 -> win": 4810,
+        "win -> cash": 35,
+        "win -> win": 4661
+      },
+      "stops_on_wins": 128278,
+      "voyages_on_wins": {
+        "3": 5381,
+        "4": 3936,
+        "5": 447,
+        "6": 58,
+        "7": 2,
+        "8": 1
+      }
+    },
+    "planner TVCF": {
+      "cash_on_wins": {
+        "48": 2450,
+        "49": 3099,
+        "50": 1112,
+        "51": 833,
+        "52": 977,
+        "53": 171,
+        "54": 30,
+        "55": 14
+      },
+      "day_on_wins": {
+        "22": 17,
+        "24": 561,
+        "26": 2701,
+        "28": 3228,
+        "30": 2179
+      },
+      "distinct_second_routes_on_wins": 59,
+      "distinct_third_routes_on_wins": 311,
+      "empty_stops_on_wins": 4348,
+      "example_seeds": {
+        "blocked rig": 1787,
+        "cash": 9,
+        "win": 0
+      },
+      "outcomes": {
+        "blocked rig": 16,
+        "cash": 1298,
+        "win": 8686
+      },
+      "paired": {
+        "cash -> cash": 19,
+        "cash -> win": 283,
+        "time on voyage 3 -> blocked rig": 10,
+        "time on voyage 3 -> cash": 31,
+        "time on voyage 3 -> win": 34,
+        "time on voyage 4 -> blocked rig": 6,
+        "time on voyage 4 -> cash": 957,
+        "time on voyage 4 -> win": 3964,
+        "win -> cash": 291,
+        "win -> win": 4405
+      },
+      "stops_on_wins": 119909,
+      "voyages_on_wins": {
+        "3": 3374,
+        "4": 4285,
+        "5": 902,
+        "6": 121,
+        "7": 4
+      }
+    }
+  },
+  "seeds": [
+    0,
+    9999
+  ]
+}
