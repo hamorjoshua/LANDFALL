@@ -206,7 +206,21 @@ Day | Deck, top first | Outward route | Cargo | Cash
 4. **Fit the rig.** Call N and S before weaving at M. Fit the rig at S for the £2 bonus, collect £3 at N and deliver for £16. Buy X for £1.
 5. **Use the chart.** Pass V, buy timber at T and spend X to mark T. Make the barrel at C. Return through C and T, spending both days. At V ignore T for the connection only, collect £2 and fill the barrel. Sell the wine at home for £7.
 
-The chart costs £1 to recover a £2 connection. The Quartermaster breaks even on this route. These turns check the cards' timing. To assess their value, compare a route that keeps the purchase space free.
+### Are the two support charters worth buying?
+
+Replay the five voyages with the unbought cards removed from the deck lists above. Preserve the relative order of every other card. Without the Quartermaster, pay £2 at F. Without the chart, check connections normally. The [replay tests](test_replays.py) verify that every line delivers all orders and finishes on day 28 with an empty hold.
+
+| Support purchases | Last outward route | Final cash |
+| --- | --- | ---: |
+| Quartermaster and Channel chart | V T C | £51 |
+| Channel chart only | V T C | £51 |
+| Quartermaster only | V T C | £50 |
+| Neither | V T C | £50 |
+| Neither | T V C | **£52** |
+
+The Quartermaster costs exactly what the voucher saves here. The chart earns £1 net if you insist on visiting the Vineyard first. But the Quay is already in hand. Buy timber there, pass at the Vineyard and make a barrel at the Cooperage. Now the return goes directly from C to V for the £2 bonus, and you keep the £1 charter fee.
+
+This deal teaches both support effects without giving the player a reason to buy either. A more useful test would start with a hand where the order of discovery prevents the free rearrangement. The comparison holds the other draws fixed and says little about how often either card helps over random shuffles.
 
 ## Shuffle trials
 
@@ -219,7 +233,9 @@ V C T F | Used to search | 3,058 | 5,002 | 1,940
 T V C F | Unused | 1,064 | 8,655 | 281
 T V C F | Used to search | 4,696 | 5,002 | 302
 
-With the pilot active the better opening rescued 1,638 finishes. In the 4,696 successful seasons, **6,681 of 65,563 stops (10.2%)** had no trade on either leg. The fixed replay hides that problem. The next design test should target the cost of finding a missing port.
+With the pilot active the better opening rescued 1,638 finishes. In the 4,696 successful seasons, **6,681 of 65,563 stops (10.2%)** had no trade on either leg.
+
+**How much does changing the route help?** The [adaptive player](TRIALS.md) won 8,686 of those same 10,000 seeds from T V C F. Starting T V C G and booking River Mill instead raised that to 9,825, with 3.7% of stops idle on wins. The 5,002 time failures above measure what happens when a particular plan runs out of time. They cannot tell us how many deals are impossible. Human difficulty and how readily a player spots a new route remain open questions.
 
 <details>
 <summary>How to repeat the voyage comparison</summary>
@@ -236,16 +252,18 @@ Use Python 3.12 and reset a `random.Random` instance for each integer seed from 
 
 ## Playing on iPhone
 
-Show a vertical itinerary with home at the bottom. Each card displays the outbound transaction on one side and the waiting return transaction on the other. Keep cargo slots, cash, the next order, current day and earliest home day fixed. A long route scrolls under these controls.
+Deal four cards from the face-down stack into a fan. Each port shows its outward trade (↑) and homeward trade (↓). Lift one to inspect the cost, projected docking day and return offer. Tap again to put it back. A trade or pass moves the port into the numbered route. Close the gap and deal only the missing cards, stopping when the stack is empty.
 
-Tap a prospective stop to preview both neighbors, the projected date and any blocked trade. Let the player inspect a dry run of the visible return route before committing. Never expose the next draw through that preview. On return, move the ship down the same column. A forced pass still spends its day and counts as a neighbor. Show a brief reason and allow inspection in the log. Pause when a legal trade can be accepted or declined. Never auto-select an outward port.
+The Pilot lets the player mark up to two other cards directly in hand. Resolving the Pilot puts all the marked cards and the Pilot aside before refilling. Tap either pile to inspect the deck. List undrawn cards alphabetically so their order stays hidden.
 
-Save the day, leg, itinerary, return position, remaining deck order, hand, spent pile, money, hold, market, purchases, support effects, order flags and shuffle state after each decision. A resumed voyage must never pay a port twice.
+On turning, set the unused hand aside. The farthest port comes back first. Show the next calls in reverse order and raise the current card with its return trade highlighted. A forced pass still spends a day and counts as a neighbor. Its reason appears in the ledger. A preview uses a copy of the voyage and draws nothing.
+
+At home show the chosen charter before shuffling. Deal it first, followed by three old cards. A reload restores the existing hand in place. The saved state owns the card order. Animation can be skipped or interrupted without affecting a draw, an order or a trade.
 
 ## What to test next
 
-**Try a change in pacing first.** Using the same deck orders, compare manual advancement with skipping only forced passes. The day 8, 16, 22 and 30 ledgers must match. Record optional trades declined, forced advances and stops with no transaction separately. The last figure measures a different problem from unnecessary taps.
+**Can players see the return while choosing the outward route?** Give players the opening hand without naming a winning route. Ask what the Vineyard will do on the way back, which card will be dealt first after a purchase, and whether the Pilot can rescue a short draw. Track when they change plans, use the return preview, miss deadlines or make stops with no trade on either leg.
 
-**Then compare ways to search.** Hold the opening and the orders constant. Compare the pilot with one free exchange of a single hand card per voyage. Track empty stops, deadlines missed and whether the pilot is still worth keeping. Leave the clock and £48 target alone for this comparison.
+**Keep the clock, target and Pilot for now.** If players still spend whole stops searching, compare one free swap per voyage on matched deals. Record whether the swap displaces the Pilot and whether it makes a single itinerary reliable across shuffles.
 
 **Revision 0.2.** Made the cumulative day count and delivery check explicit. Added the £53 standard finish, an alternative order schedule using A and X, and evidence on passes. Both original finishes remain reproducible.

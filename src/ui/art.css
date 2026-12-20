@@ -254,47 +254,6 @@ button.link {
   width: 35%;
   max-width: 38px;
 }
-.legs {
-  display: flex;
-  align-items: center;
-  gap: 7px 9px;
-  flex-wrap: wrap;
-  border-block: 1px solid #af926280;
-  padding: 8px 0;
-  margin: 7px 0 10px;
-  font-size: 0.81rem;
-}
-.legs span {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-weight: 680;
-  letter-spacing: -0.01em;
-}
-.legs i {
-  font-size: 0.69rem;
-  font-style: normal;
-  display: inline-grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #a13819;
-  color: #fff1cb;
-  width: 16px;
-  height: 16px;
-}
-.hand button {
-  font: 610 1.02rem/1.12 Display;
-  padding: 10px 10px;
-  min-height: 64px;
-}
-.hand button small {
-  font-family: Body;
-  line-height: 1.22;
-  font-size: 0.82rem;
-}
-.hand button.selected {
-  background: var(--bar);
-}
 button.trade:not(.tool) {
   border-color: #32605e;
   background: #f2f5df;
@@ -307,52 +266,6 @@ button.trade:not(.tool) {
   .chart .port-hit,
   .chart .port-tag {
     font-size: 2.7cqw;
-  }
-}
-
-.hand button {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px;
-  line-height: 1.12;
-  font-size: 1rem;
-}
-.hand button .stamp {
-  flex: none;
-  width: 29%;
-  aspect-ratio: 1;
-  border: 1px solid #76532f94;
-  outline: 1px solid #fff1bc;
-  box-shadow: 0 1px 3px #42352466;
-  border-radius: 50%;
-  background: var(--illustration) var(--mx) var(--my) / 485% auto;
-}
-.hand button .token {
-  width: 29%;
-}
-.hand button small {
-  font-size: 0.77rem;
-}
-.hand button.support {
-  background: #f5e0b2;
-}
-.hand button.selected.support {
-  background: var(--bar);
-  color: white;
-}
-.chart .port-hit span,
-.chart .port-tag span {
-  padding: 0.23em 0.47em;
-}
-@media (max-width: 365px) {
-  .hand button {
-    gap: 4px;
-    font-size: 0.93rem;
-    padding: 5px;
-  }
-  .hand button small {
-    font-size: 0.72rem;
   }
 }
 

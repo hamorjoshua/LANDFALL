@@ -40,6 +40,7 @@ type Game<S extends Base> = {
   top: (s: S) => string
   board: (s: S) => string
   panel: (s: S) => string
+  animate?: (action: string) => (() => void) | undefined
   help?: (s: S, topic: string) => [string, string]
   version: number
 }
@@ -75,7 +76,8 @@ export function mount<S extends Base>(g: Game<S>) {
     if (!modal.open) modal.showModal()
     modal.scrollTop = 0
   }
-  function render() {
+  function render(action = '', reset = false) {
+    const play = g.animate?.(action)
     el('header').innerHTML =
       `<div class="nav"><h1>${g.name}</h1>${tool('undo', 'Undo selection', !undo.length)}${tool('log', 'Ledger')}${tool('book', 'How to play')}${tool('new', 'New game')}</div>`
     el('#top').innerHTML = `<div class="stats">${g.top(state)}</div>`
@@ -87,6 +89,11 @@ export function mount<S extends Base>(g: Game<S>) {
           state.result,
         ) + `<div class="actions">${btn('!log', 'Ledger')}${go('!new', 'New game')}</div>`
       : g.panel(state)
+    if (reset) {
+      el('main').scrollTop = 0
+      el('#bottom').scrollTop = 0
+    }
+    play?.()
     if (volatile) say('Device storage is unavailable. This session is temporary.')
   }
   function menu(action: string) {
@@ -137,9 +144,7 @@ export function mount<S extends Base>(g: Game<S>) {
       state = g.initial(n, mode)
       undo = []
       save()
-      render()
-      el('main').scrollTop = 0
-      el('#bottom').scrollTop = 0
+      render(action, true)
     }
     if (action === '!undo' && undo.length) {
       state = undo.pop()!
@@ -161,16 +166,13 @@ export function mount<S extends Base>(g: Game<S>) {
       say((error as Error).message)
       return
     }
+    if (modal.open) modal.close()
     const commit = state.lock !== next.lock || !!next.result
     if (commit) undo = []
     else undo = [...undo.slice(-19), state]
     state = next
     save()
-    render()
-    if (commit) {
-      el('main').scrollTop = 0
-      el('#bottom').scrollTop = 0
-    }
+    render(a, commit)
     if (e.detail === 0) {
       const match = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-a]')).find(
         (b) => b.dataset.a === a,
@@ -182,11 +184,12 @@ export function mount<S extends Base>(g: Game<S>) {
   el('#bottom').tabIndex = -1
   try {
     const data = JSON.parse(localStorage.getItem(key) || 'null')
-    if (data && data.state && data.state.mode in g.modes) {
+    const resume = data && data.state && data.state.mode in g.modes
+    if (resume) {
       state = data.state
       undo = data.undo || []
     }
-    render()
+    render(resume ? '' : '!start')
   } catch {
     state = g.initial(fresh(), 'standard')
     undo = []

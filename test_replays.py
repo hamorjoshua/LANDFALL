@@ -30,6 +30,33 @@ def standard(better=False, short=False):
     return s
 
 
+def cloth_first(support="AX", timber_first=False):
+    # Preserve each remaining card's relative position in the published deal.
+    decks = ["".join(c for c in deck if c not in "AX" or c in support) for deck in CLOTH]
+    s = Ship(cloth_first=True, decks=decks)
+    s.call("G", "M")
+    s.support("P", "C")
+    s.call("F", "wool")
+    s.home(["", ""])
+    sail(s, "DM", "", "weave")
+    s.home(["", "dye"], buy="A" if "A" in support else "")
+    if "A" in support:
+        s.support("A")
+    sail(s, "TVCF", "timber", "sell timber", "barrel", "free wool" if "A" in support else "wool")
+    s.home(["", "", "wine", "timber"], buy="S")
+    sail(s, "NSM", "", "", "weave")
+    s.home(["", "fit", "inspect"], buy="X" if "X" in support else "")
+    if timber_first:
+        sail(s, "TV", "timber", "")
+    else:
+        sail(s, "VT", "", "timber")
+    if "X" in support:
+        s.support("X", "T")
+    s.call("C", "barrel")
+    s.home(["", "wine", ""] if timber_first else ["", "", "wine"], sell="*")
+    return s
+
+
 class Replays(unittest.TestCase):
     def test_original_and_better(self):
         for better in (False, True):
@@ -53,26 +80,19 @@ class Replays(unittest.TestCase):
         self.assertEqual((s.day, s.cash), (4, 20))
 
     def test_cloth_first(self):
-        s = Ship(cloth_first=True, decks=CLOTH)
-        s.call("G", "M")
-        s.support("P", "C")
-        s.call("F", "wool")
-        s.home(["", ""])
-        sail(s, "DM", "", "weave")
-        s.home(["", "dye"], buy="A")
-        s.support("A")
-        sail(s, "TVCF", "timber", "sell timber", "barrel", "free wool")
-        s.home(["", "", "wine", "timber"], buy="S")
-        sail(s, "NSM", "", "", "weave")
-        s.home(["", "fit", "inspect"], buy="X")
-        sail(s, "VT", "", "timber")
-        s.support("X", "T")
-        s.call("C", "barrel")
-        s.home(["", "", "wine"], sell="*")
+        s = cloth_first()
         self.assertEqual([r["cash"] for r in s.log], [1,15,23,43,51])
         self.assertEqual([r["day"] for r in s.log], [4,8,16,22,28])
         self.assertEqual([r["cargo"] for r in s.log], ["tw","t","tw","",""])
         self.assertEqual(s.result, "win")
+
+    def test_cloth_first_without_charters(self):
+        for support, reorder, cash in [("X", False, 51), ("A", False, 50),
+                                       ("", False, 50), ("", True, 52)]:
+            with self.subTest(support=support, reorder=reorder):
+                s = cloth_first(support, reorder)
+                self.assertEqual((s.result, s.day, s.cash, s.cargo), ("win", 28, cash, ""))
+                self.assertEqual(s.log[-1]["route"], "TVC" if reorder else "VTC")
 
     def test_capacity_deadline_and_charter(self):
         s = Ship()

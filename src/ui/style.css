@@ -507,28 +507,6 @@ button.port-hit:active:not(:disabled) {
   color: var(--dim);
 }
 
-.hand button {
-  text-align: left;
-  padding: 11px 12px;
-  border-bottom: 3px solid #bda879;
-  box-shadow: var(--shadow);
-}
-.hand button.support {
-  background: #f6dfb5;
-  border-color: #c79250;
-  color: #733915;
-}
-.hand button.selected {
-  background: var(--bar);
-  color: white;
-  border-color: #b98138;
-}
-.hand button.selected small {
-  color: #e5e9d7;
-}
-.hand button small {
-  font-size: 0.82rem;
-}
 button.trade {
   color: var(--accent);
   border-color: var(--accent);

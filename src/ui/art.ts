@@ -1,7 +1,8 @@
 import { ports, current, type State } from '../engine/index.ts'
 import { btn } from './session.ts'
+import { handAction } from './deck.ts'
 
-const short: Record<string, string> = {
+export const short: Record<string, string> = {
   V: 'Vineyard',
   T: 'Timber',
   G: 'Exchange',
@@ -171,20 +172,25 @@ const anchors: Record<string, [number, number]> = {
   F: [310, 125],
   L: [349, 205],
 }
-export function stamp(id: string) {
-  if (!anchors[id]) return freight('!')
-  const [x, y] = anchors[id]!
-  return `<i class="stamp" aria-hidden="true" style="--mx:${((x - 40) / 310) * 100}%;--my:${((y - 40) / 180) * 100}%"></i>`
+// Crop the same islands seen on the chart into the picture on each card.
+export function vignette(id: string) {
+  const anchor = anchors[id]
+  if (!anchor) {
+    const art =
+      id === 'P'
+        ? freight('!')
+        : id === 'A'
+          ? freight('t') + freight('w')
+          : '<i class="map-roll"></i>'
+    return `<span class="vignette crew-art" aria-hidden="true">${art}</span>`
+  }
+  const [x, y] = anchor
+  return `<span class="vignette" aria-hidden="true" style="--mx:${((x - 44) / 302) * 100}%;--my:${((y - 26) / 208) * 100}%"></span>`
 }
 export function freight(g: string) {
   const i = 8 + 'twbcvdr!'.indexOf(g)
   return `<span class="token" aria-hidden="true" style="--x:${((i % 4) * 100) / 3}%;--y:${(Math.floor(i / 4) * 100) / 3}%"></span>`
 }
-export function routeList(s: State) {
-  const list = s.phase === 'back' ? [...s.route].slice(0, s.index + 1).reverse() : [...s.route]
-  return `<div class="legs">${s.phase === 'out' ? '<b>Home</b>' : ''}${list.map((k, i) => `<span><i>${s.phase === 'back' ? s.index + 1 - i : i + 1}</i>${short[k]}${k === s.chart ? ' ✦' : ''}</span>`).join('')}${s.phase === 'back' ? '<b>Home</b>' : ''}</div>`
-}
-
 export function board(s: State) {
   const journey = 'H' + s.route
   const here = s.phase === 'home' ? 'H' : s.phase === 'back' ? s.route[s.index]! : journey.slice(-1)
@@ -210,16 +216,24 @@ export function board(s: State) {
     .map((k) => {
       const [x, y] = xy[k]!,
         open = s.hand.includes(k) && s.phase === 'out' && !s.practice
-      const paint = current(s) === k ? 'active' : open ? 'available' : k === here ? 'here' : ''
+      const discard = open && s.selection === 'P'
+      const paint =
+        current(s) === k || (discard && s.choices.includes(k))
+          ? 'active'
+          : open
+            ? 'available'
+            : k === here
+              ? 'here'
+              : ''
       const style = `style="left:${x / 3.9}%;top:${y / 2.6}%"`
       const mark = `<span>${short[k]}</span>`
       return open
         ? btn(
-            'select:' + k,
+            handAction(s, k),
             mark,
             'port-hit ' + paint,
             false,
-            `aria-label="Select ${ports[k]}" ${style}`,
+            `aria-label="${discard ? 'Discard' : 'Select'} ${ports[k]}" ${style}`,
           )
         : `<div class="port-tag ${paint}" ${style}>${mark}</div>`
     })

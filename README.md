@@ -6,11 +6,15 @@ Plan a trading voyage one port at a time, retrace it in reverse and deliver thre
 
 **Playable prototype · Revision 0.2** · Solo, portrait first, with a wider two-column layout for desktop.
 
-Lay out a route by tapping ports, preview the return trades and sail back along the same route in reverse. Fill three orders and return with £48 by day 30. The standard order is **Wine first**. Choose **Cloth first** to switch the first two deadlines. On wine-first deal **0** the River Mill planner finishes on day 30 with £51.
+Play illustrated cards from a hand of four, preview the return trades and sail home along the same route in reverse. Fill three orders and return with £48 by day 30. The standard order is **Wine first**. Choose **Cloth first** to switch the first two deadlines. On wine-first deal **0** the River Mill planner finishes on day 30 with £51.
 
 ## Play
 
 Use Node.js 22.18 or later. From the repository root, run `npm ci` and `npm run dev`. Open the local address Vite prints. The book opens the rules, the ledger shows your actions and deal number, and the circular arrow starts another game. Undo revises selections until a draw or commitment.
+
+Tap a card to lift it. The red arrow shows the outward trade and the teal arrow shows the return trade. Trade or pass to add a port to the route. Tap the Pilot and mark up to two cards in hand to discard with it. Tap a pile to inspect its contents, or **Orders** for deadlines and prices.
+
+At the Exchange, tapping a charter pays for it immediately. At home, **Add a card** reserves a purchase until **Shuffle & deal**. The new card is dealt first. Reduced motion skips card movement and keeps the same deal.
 
 Progress saves locally after each action. **New game** replaces the current save and lets you enter a deal number from 0 to 4294967295 or leave it blank. The opening deck is fixed. The number controls the subsequent shuffles. Repeat the same actions to reproduce the same draws.
 
@@ -24,13 +28,13 @@ The Pages workflow builds and tests pushes to `main` and supports a manual run. 
 
 ## Artwork
 
-The eleven port labels and the sailing routes share a 390 by 260 coordinate system on the chart. The crew and cargo symbols come from the stock sheet.
+The eleven port labels and the sailing routes share a 390 by 260 coordinate system on the chart. The card faces use the same islands as the chart. Crew and cargo symbols come from the stock sheet, and the card backs carry the ship from the app icon.
 
 The service worker caches the illustrations in `public/art/` for offline play. The production build checks the Apple touch icon, browser icon, manifest icons, launch screens and their cache entries before deployment.
 
 ## Verify the rules
 
-- `npm test` checks the game engine against recorded plays and verifies Python-compatible seeded shuffles across a save and reload.
+- `npm test` checks the game engine against recorded plays, verifies Python-compatible seeded shuffles across a save and reload, and tracks every card between draw, hand, route and set-aside piles.
 - `python3 -m unittest discover` runs the Python replay and trial tests.
 - `python3 scripts/export_fixtures.py` regenerates `test/fixtures.json` from the Python player. Review any differences before committing them.
 - `npm run balance` runs the full Python shuffle study. The app itself needs no Python process.
@@ -40,5 +44,6 @@ The service worker caches the illustrations in `public/art/` for offline play. T
 - [Rules and turn sequence](DESIGN.md)
 - [Original four-voyage season](DESIGN.md#a-season-you-can-replay)
 - [Cloth first, a different order schedule](DESIGN.md#cloth-first)
+- [What happens if you skip the support charters](DESIGN.md#are-the-two-support-charters-worth-buying)
 - [Shuffle trials and limitations](DESIGN.md#shuffle-trials)
 - [Adaptive player, replay tests and reproducible results](TRIALS.md)
