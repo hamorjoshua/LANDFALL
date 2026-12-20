@@ -9,6 +9,9 @@
   background: #04787f;
   pointer-events: none;
   isolation: isolate;
+  /* The source scallops hang down. Turn only the water over so foreground
+     strips overlap the rows behind them and the lit crests face up. */
+  transform: scaleY(-1);
 }
 .sea i {
   position: absolute;
