@@ -23,8 +23,10 @@ import { board as chart, freight } from './art.ts'
 import { deckList, handPreview, office, reservation, table } from './cards.ts'
 import { handCopy, returnText } from './deck.ts'
 import { animateCards } from './motion.ts'
+import { animateTheatre } from './theatre.ts'
 import { animateShip } from './ship.ts'
 import './art.css'
+import './sea.css'
 import './cards.css'
 const rules = `<h3>Return with £48</h3><p>Deliver wine, dyed cloth and a rig by their deadlines. In Cloth first the first two deadlines switch. The season lasts 30 days. Orders unload automatically when you dock.</p>
 <h3>Read your hand</h3><p>Each port shows its outward trade ↑ and its homeward trade ↓. A plus sign earns cash and a minus sign spends it. Tap a card to lift it, then trade or pass to play it. Tap it again to put it back. Tap either pile to inspect your deck without seeing the draw order.</p>
@@ -33,7 +35,7 @@ const rules = `<h3>Return with £48</h3><p>Deliver wine, dyed cloth and a rig by
 <h3>Make the orders</h3><p>Bring timber through the Cooperage to make a barrel, then take it back to the Vineyard. Direct from the Cooperage earns £2 extra. Weave wool at Weavers’ Wharf outward or River Mill on return. Take cloth back through the Dyehouse to dye it, or combine it with timber at the Sailmaker for a rig. Direct from a weaving port earns £2 extra. Naval Station can also fit a rig for £10 or inspect one for £3.</p>
 <h3>Build the deck</h3><p>Charter one new card per voyage. The Exchange offers £2 off with a minimum price of £1. Otherwise buy at home. Your new card goes on top after shuffling and is dealt first. All the cards set aside rejoin the deck at home. Ship unused goods across voyages or sell at spot prices. Empty the hold only by trading.</p>`
 const hold = (cargo: string) =>
-  `<div class="hold">${Array.from({ length: 3 }, (_, i) => `<span class="pkg ${cargo[i] ? 'full' : ''}">${cargo[i] ? freight(cargo[i]!) + goods[cargo[i]!] : 'Empty'}</span>`).join('')}</div>`
+  `<div class="hold">${Array.from({ length: 3 }, (_, i) => `<span data-good="${cargo[i] || ''}" class="pkg ${cargo[i] ? 'full' : ''}">${cargo[i] ? freight(cargo[i]!) + goods[cargo[i]!] : 'Empty'}</span>`).join('')}</div>`
 function board(s: State) {
   if (s.practice) {
     const copy = preview(s, s.plan)
@@ -144,9 +146,11 @@ mount({
   animate(action) {
     const cards = animateCards(action)
     const vessel = animateShip(action)
+    const theatre = animateTheatre(action)
     return () => {
       vessel?.()
       cards?.()
+      theatre?.()
     }
   },
   rules,

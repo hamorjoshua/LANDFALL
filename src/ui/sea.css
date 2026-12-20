@@ -1,0 +1,116 @@
+/* The seven overlapping strips stay behind the chart for the whole session.
+   Each edge overhangs the next strip, even at the peaks of both motions. */
+.sea {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #04787f;
+  pointer-events: none;
+  isolation: isolate;
+}
+.sea i {
+  position: absolute;
+  left: -6%;
+  width: 112%;
+  height: 25.235%;
+  top: calc(var(--row) * 14.2857% - 6.9%);
+  z-index: calc(7 - var(--row));
+  filter: drop-shadow(0 1.6px 1.1px #002f3890);
+}
+.sea i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* The two cuts trace ridges of the 972 × 648 sheet. Overlap hides the
+     straight top edge. Flip alternate strips to break up the repetition. */
+  background: url('/art/sea.webp') 50% var(--slice, 19.52%) / 100% 443.8356%;
+  -webkit-mask: var(--lip) center / 100% 100% no-repeat;
+  mask: var(--lip) center / 100% 100% no-repeat;
+}
+.sea i:nth-child(odd) {
+  --lip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 972 146' preserveAspectRatio='none'%3E%3Cpath d='M0 0H972V118 Q944 127 913 116 Q892 131 862 130 Q827 153 781 136 Q741 167 661 137 Q628 110 625 100 Q546 144 482 114 Q433 139 375 103 Q340 120 302 103 Q246 137 179 100 Q140 130 96 117 Q58 146 0 134Z'/%3E%3C/svg%3E");
+}
+.sea i:nth-child(even) {
+  --slice: 43.026%;
+  --lip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 972 146' preserveAspectRatio='none'%3E%3Cpath d='M0 0H972V119 Q948 119 929 113 Q888 129 843 107 Q808 141 765 125 Q710 158 635 110 Q572 150 501 103 Q453 150 399 134 Q337 167 262 123 Q239 108 215 98 Q167 130 121 110 Q70 156 0 121Z'/%3E%3C/svg%3E");
+  scale: -1 1;
+}
+.sea i:last-child {
+  --lip: none;
+}
+.sea i:nth-child(1) {
+  --row: 0;
+  --swell: 3.7s;
+  --drift: 4.8s;
+  --phase: -3.1s;
+}
+.sea i:nth-child(2) {
+  left: -9%;
+  --row: 1;
+  --swell: 3.3s;
+  --drift: 5.3s;
+  --phase: -0.5s;
+}
+.sea i:nth-child(3) {
+  left: -2.7%;
+  --row: 2;
+  --swell: 4.1s;
+  --drift: 4.3s;
+  --phase: -2.6s;
+}
+.sea i:nth-child(4) {
+  left: -4%;
+  --row: 3;
+  --swell: 3.6s;
+  --drift: 5.7s;
+  --phase: -1.1s;
+}
+.sea i:nth-child(5) {
+  left: -9.4%;
+  --row: 4;
+  --swell: 3.9s;
+  --drift: 4.5s;
+  --phase: -3.3s;
+}
+.sea i:nth-child(6) {
+  left: -6.8%;
+  --row: 5;
+  --swell: 3.1s;
+  --drift: 5.1s;
+  --phase: -0.2s;
+}
+.sea i:nth-child(7) {
+  --row: 6;
+  --swell: 3.5s;
+  --drift: 4.1s;
+  --phase: -2.4s;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateX(-0.82%);
+  }
+  50% {
+    transform: translateX(0.82%);
+  }
+}
+@keyframes swell {
+  0%,
+  100% {
+    transform: translateY(-2.1%);
+  }
+  50% {
+    transform: translateY(2.1%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sea i {
+    animation: drift var(--drift) var(--phase) ease-in-out infinite;
+  }
+  .sea i::before {
+    animation: swell var(--swell) var(--phase) ease-in-out infinite;
+  }
+}

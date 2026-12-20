@@ -17,49 +17,33 @@ export const short: Record<string, string> = {
   M: 'Weavers',
   S: 'Sailmaker',
 }
-const xy: Record<string, [number, number]> = {
-  H: [62, 209],
-  S: [43, 53],
-  T: [137, 65],
-  C: [322, 56],
-  G: [223, 84],
-  V: [58, 124],
-  D: [137, 152],
-  M: [212, 127],
-  F: [307, 142],
-  N: [233, 196],
-  L: [346, 225],
+// Each entry locates the foot of a pop-up on the 390 × 260 sailing chart.
+const quays: Record<string, [number, number, number]> = {
+  H: [47, 219, 65],
+  S: [44, 55, 55],
+  T: [137, 56, 57],
+  C: [325, 56, 56],
+  G: [219, 80, 59],
+  V: [45, 120, 56],
+  D: [135, 156, 51],
+  M: [219, 129, 46],
+  F: [334, 148, 60],
+  N: [235, 199, 59],
+  L: [345, 230, 63],
 }
-const anchors: Record<string, [number, number]> = {
-  T: [136, 40],
-  S: [45, 32],
-  V: [59, 103],
-  G: [220, 61],
-  C: [318, 42],
-  D: [139, 134],
-  N: [233, 178],
-  M: [211, 112],
-  F: [310, 125],
-  L: [349, 205],
+
+// The face illustrations are a 4 × 4 print sheet. Both transparent sheets
+// (port models and cargo) have four columns and three rows.
+function tile(index: number, rows: number) {
+  return `--x:${((index % 4) * 100) / 3}%;--y:${(Math.floor(index / 4) * 100) / (rows - 1)}%`
 }
-// Crop the same islands seen on the chart into the picture on each card.
+
 export function vignette(id: string) {
-  const anchor = anchors[id]
-  if (!anchor) {
-    const art =
-      id === 'P'
-        ? '<img class="pilot-ship" alt="" src="./art/brig.webp">'
-        : id === 'A'
-          ? freight('t') + freight('w')
-          : '<i class="map-roll"></i>'
-    return `<span class="vignette crew-art" aria-hidden="true">${art}</span>`
-  }
-  const [x, y] = anchor
-  return `<span class="vignette" aria-hidden="true" style="--mx:${((x - 44) / 302) * 100}%;--my:${((y - 26) / 208) * 100}%"></span>`
+  return `<span class="vignette" aria-hidden="true" style="${tile('PGFNVTCDMLSXA'.indexOf(id), 4)}"></span>`
 }
+
 export function freight(g: string) {
-  const i = 8 + 'twbcvdr'.indexOf(g)
-  return `<span class="token" aria-hidden="true" style="--x:${((i % 4) * 100) / 3}%;--y:${(Math.floor(i / 4) * 100) / 3}%"></span>`
+  return `<span class="token" aria-hidden="true" style="${tile('twbcvdr'.indexOf(g), 3)}"></span>`
 }
 export function board(s: State) {
   const journey = 'H' + s.route
@@ -68,21 +52,20 @@ export function board(s: State) {
   const stops = [...s.route]
     .map((k, i) => {
       const [x, y] = berths[k]!
-      const past = i >= position
-      return `<g transform="translate(${x} ${y + (k === here ? 11 : 0)})"><circle r="6.7" fill="${past ? '#1a5060' : '#a83520'}" stroke="#fff3c8" stroke-width="1.2"/><text font-family="Body,sans-serif" font-size="9" text-anchor="middle" font-weight="850" y="3.2" fill="#fff6d5">${i + 1}</text></g>`
+      return `<circle cx="${x}" cy="${y}" r="3" fill="${i >= position ? '#1a5060' : '#b9351e'}" stroke="#fff3c8" stroke-width="1.2"/>`
     })
     .join('')
   const lines = tracks(s.route)
     .map((path, i) => {
-      const live = s.phase === 'back' ? i == s.index : i === s.route.length - 1
+      const live = s.phase === 'back' ? i === s.index : i === s.route.length - 1
       const done = s.phase === 'home' || (s.phase === 'back' && i > s.index)
-      return `<path data-course d="${path}" stroke="${live ? '#79371e' : '#112f38'}" stroke-width="${live ? 4.2 : 3.1}" stroke-opacity="${done ? '.22' : '.86'}"/><path d="${path}" stroke="${live ? '#ffd36b' : '#fff9dd'}" opacity="${done ? '.4' : '1'}" stroke-width="${live ? 2.7 : 2.05}" stroke-dasharray="3.6 4.4"/>`
+      return `<path data-course d="${path}" stroke="${live ? '#5e3119' : '#003543'}" stroke-width="${live ? 4.2 : 3.1}" stroke-opacity="${done ? '.22' : '.86'}"/><path d="${path}" stroke="${live ? '#ffe077' : '#fff5d1'}" opacity="${done ? '.4' : '1'}" stroke-width="${live ? 3.3 : 2.15}" stroke-dasharray="5 4"/>`
     })
     .join('')
-  const tags = Object.keys(xy)
+  const tags = Object.keys(quays)
     .filter((k) => k === 'H' || s.cards.includes(k))
     .map((k) => {
-      const [x, y] = xy[k]!,
+      const [x, y, size] = quays[k]!,
         open = s.hand.includes(k) && s.phase === 'out' && !s.practice
       const discard = open && s.selection === 'P'
       const paint =
@@ -93,8 +76,11 @@ export function board(s: State) {
             : k === here
               ? 'here'
               : ''
-      const style = `style="left:${x / 3.9}%;top:${y / 2.6}%"`
-      const mark = `<span>${short[k]}</span>`
+      const style = `data-quay="${k}" style="left:${x / 3.9}%;top:${y / 2.6}%;--size:${size / 3.9}cqw;${tile('HVTCGFNDMLS'.indexOf(k), 3)}"`
+      const stop = s.route.indexOf(k)
+      const number =
+        stop === -1 ? '' : `<b class="${stop >= position ? 'past' : ''}">${stop + 1}</b>`
+      const mark = `<i class="island" aria-hidden="true"></i><span>${number}${short[k]}</span>`
       return open
         ? btn(
             handAction(s, k),

@@ -79,9 +79,9 @@ export function mount<S extends Base>(g: Game<S>) {
   function render(action = '', reset = false) {
     const play = g.animate?.(action)
     el('header').innerHTML =
-      `<div class="nav"><h1>${g.name}</h1>${tool('undo', 'Undo selection', !undo.length)}${tool('log', 'Ledger')}${tool('book', 'How to play')}${tool('new', 'New game')}</div>`
+      `<div class="nav">${tool('undo', 'Undo selection', !undo.length)}${tool('log', 'Ledger')}<div class="brand"><h1>${g.name}</h1></div>${tool('book', 'How to play')}${tool('new', 'New game')}</div>`
     el('#top').innerHTML = `<div class="stats">${g.top(state)}</div>`
-    el('#board').innerHTML = g.board(state)
+    el('#scene').innerHTML = g.board(state)
     el('#bottom').innerHTML = state.result
       ? head(
           g.modes[state.mode] + ' · Deal ' + state.rng.seed,

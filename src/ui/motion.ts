@@ -16,7 +16,7 @@ function glide(card: HTMLElement, from: DOMRect, delay: number, deal: boolean) {
   const scale = small ? from.width / to.width : 1
   const start = `translate(${x - u}px, ${y - v}px) scale(${scale}) rotate(${deal ? -10 : 0}deg) ${end}`
   if (!small && Math.hypot(x - u, y - v) < 1) return
-  const duration = deal ? 400 : small ? 270 : 180
+  const duration = deal ? 435 : small ? 295 : 185
   const timing: KeyframeAnimationOptions = { duration, delay, fill: 'backwards', easing: ease }
   if (deal) {
     const arc = `translate(${(x - u) * 0.36}px, ${(y - v) * 0.52 - 18}px) scale(.91) rotate(6deg) ${end}`
@@ -24,6 +24,7 @@ function glide(card: HTMLElement, from: DOMRect, delay: number, deal: boolean) {
       [
         { transform: start, zIndex: 5 },
         { transform: arc, zIndex: 5, offset: 0.44 },
+        { transform: `translateY(2px) rotate(-1deg) ${end}`, zIndex: 5, offset: 0.81 },
         { transform: end, zIndex: 5 },
       ],
       timing,

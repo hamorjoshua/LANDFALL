@@ -4,7 +4,7 @@
 
 Plan a trading voyage one port at a time, retrace it in reverse and deliver three orders over thirty sailing days.
 
-**Playable prototype · Revision 0.2** · Solo, portrait first, with a wider two-column layout for desktop.
+**Playable prototype · Paper Theatre** · Solo, portrait first, with a wider two-column layout for desktop.
 
 Play illustrated cards from a hand of four, preview the return trades and sail home along the same route in reverse. Fill three orders and return with £48 by day 30. The standard order is **Wine first**. Choose **Cloth first** to switch the first two deadlines. On wine-first deal **0** the River Mill planner finishes on day 30 with £51.
 
@@ -28,7 +28,9 @@ The Pages workflow builds and tests pushes to `main` and supports a manual run. 
 
 ## Artwork
 
-The eleven port labels and the sailing routes share a 390 by 260 coordinate system on the chart. The card faces use the same islands as the chart. The Pilot card and the sailing ship share the illustrated brig in `public/art/brig.webp`. Cargo symbols come from the stock sheet, and the card backs carry the ship from the app icon.
+Seven overlapping paper strips form the sea. They drift sideways and rise at different rates while the islands, routes and tap targets stay in the same 390 by 260 chart coordinates. The sea stays mounted between plays so a tap never resets the tide. Reduce Motion stops the sea, the rocking ship and the fold and deal animations.
+
+The 4 by 3 sheets `islands.webp` and `stock.webp` contain the harbour models and cargo. The 4 by 4 sheet `faces.webp` contains close-up portraits and the compass back. The ship sails independently using `brig.webp`. The order of these sheets is defined in `src/ui/art.ts`. Open a new game to see the harbours unfold. On the opening hand, play Vineyard and pass, then make a barrel at the Cooperage to see the timber token flip over.
 
 The service worker caches the illustrations in `public/art/` for offline play. The production build checks the Apple touch icon, browser icon, manifest icons, launch screens, illustrations and their cache entries before deployment.
 

@@ -7,9 +7,9 @@ export default defineConfig({
       name: 'Landfall',
       shortName: 'Landfall',
       cachePrefix: 'landfall',
-      theme: '#103c43',
-      background: '#f5edd6',
-      bar: '#103c43',
+      theme: '#103d60',
+      background: '#fff0cf',
+      bar: '#103d60',
     }),
   ],
 })

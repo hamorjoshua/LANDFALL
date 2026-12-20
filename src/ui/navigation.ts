@@ -3,15 +3,15 @@ import type { State } from '../engine/index.ts'
 // The waterline is the end of each plotted course. Leave the sails clear of port labels.
 export const berths: Record<string, [number, number]> = {
   H: [126, 221],
-  S: [84, 82],
-  T: [138, 108],
-  C: [318, 101],
+  S: [89, 83],
+  T: [138, 104],
+  C: [298, 103],
   G: [280, 94],
   V: [80, 166],
-  D: [136, 197],
-  M: [184, 172],
-  F: [303, 187],
-  N: [234, 240],
+  D: [136, 201],
+  M: [189, 174],
+  F: [307, 191],
+  N: [234, 245],
   L: [292, 231],
 }
 // Keep shipping lines over water around the eleven quays.
@@ -68,10 +68,10 @@ const shore: [number, number, number, number][] = [
   [138, 42, 47, 33],
   [220, 62, 47, 31],
   [320, 42, 47, 25],
-  [139, 138, 45, 24],
+  [139, 136, 40, 29],
   [213, 112, 42, 24],
-  [308, 128, 47, 24],
-  [230, 184, 47, 24],
+  [332, 126, 45, 33],
+  [235, 176, 43, 33],
   [350, 205, 45, 31],
   [51, 203, 58, 42],
 ]

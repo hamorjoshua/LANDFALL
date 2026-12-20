@@ -40,7 +40,7 @@ icon('apple-touch-icon.png', 180)
 icon('icon-192.png', 192, 'any')
 icon('icon-512.png', 512, 'any')
 icon('maskable-512.png', 512, 'maskable')
-for (const image of ['brig', 'chart', 'stock']) precached(`art/${image}.webp`)
+for (const image of ['brig', 'islands', 'sea', 'faces', 'stock']) precached(`art/${image}.webp`)
 
 const screens = [
   ...html.matchAll(

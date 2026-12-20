@@ -12,12 +12,12 @@ export function ship(journey: string, position: number, returning: boolean) {
           ? bearing(port, journey[position - 1]!)
           : bearing(journey[position - 1]!, port)
   return `<svg class="ship" viewBox="0 0 390 260" aria-hidden="true">
-    <path class="wake" fill="none" stroke="#fffce2" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="8 2 3 3"/>
+    <path class="wake" fill="none" stroke="#fffce2" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="10 3 5 2"/>
     <g class="vessel" transform="translate(${x} ${y})">
       <ellipse cy=".5" rx="18" ry="3.1" fill="#063c43" opacity=".58"/>
       <path class="ripples" d="M-19 0q6-2 11 0t12 0t14 0M-14 2q6 2 12 .6t14 0" stroke="#9de4db" fill="none" stroke-width="1.3" stroke-linecap="round"/>
       <g class="rig" transform="scale(${facing} 1)">
-        <image class="brig" href="./art/brig.webp" x="-21" y="-33.5" width="48" height="35.625"/>
+        <image class="brig" href="./art/brig.webp" x="-20" y="-38" width="42" height="42"/>
         <path d="M-16 0q4 1.5 8 .4M-4 .9q5 1.3 11-.8q4-1.5 6-.6" stroke="#fffce7" stroke-width="1.25" stroke-linecap="round" fill="none"/>
       </g>
     </g>

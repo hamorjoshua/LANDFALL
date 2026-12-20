@@ -34,9 +34,10 @@ const print: Record<string, [string, string]> = {
 function face(k: string, full = false) {
   const support = supports.includes(k)
   const [out, back] = full ? [actions[k]![0], returnText(k)] : print[k]!
-  return `<span class="face${support ? ' crew' : ''}">
+  const name = full || support ? (k === 'A' ? 'Quarter&shy;master' : ports[k]) : short[k]
+  return `<span data-face="${k}" class="face${support ? ' crew' : ''}">
     ${vignette(k)}
-    <strong>${k === 'A' ? 'Quarter&shy;master' : ports[k]}</strong>
+    <strong>${name}</strong>
     <span class="imprint">${support ? 'Support' : 'Port'}</span>
     <span class="outbound">${out}</span><span class="inbound">${back}</span>
   </span>`
