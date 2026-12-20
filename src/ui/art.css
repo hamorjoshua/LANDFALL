@@ -276,3 +276,47 @@ button.trade:not(.tool) {
     margin-inline: auto;
   }
 }
+
+.pilot-ship {
+  max-height: 98%;
+  max-width: 100%;
+}
+/* Sail above port labels without blocking a tap on the chart. */
+.chart .ship {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.chart .brig {
+  filter: drop-shadow(0 0.8px 0.7px #002b38bd);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brig {
+    transform-origin: 0 0;
+    animation: heave 3.4s ease-in-out infinite;
+  }
+  .ripples {
+    animation: tide 2.6s ease-in-out infinite;
+  }
+}
+@keyframes heave {
+  0%,
+  100% {
+    transform: translateY(0.36px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-0.85px) rotate(1.4deg);
+  }
+}
+@keyframes tide {
+  0%,
+  100% {
+    opacity: 0.58;
+    transform: scaleX(0.83);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.09);
+  }
+}

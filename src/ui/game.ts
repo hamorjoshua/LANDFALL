@@ -23,6 +23,7 @@ import { board as chart, freight } from './art.ts'
 import { deckList, handPreview, office, reservation, table } from './cards.ts'
 import { handCopy, returnText } from './deck.ts'
 import { animateCards } from './motion.ts'
+import { animateShip } from './ship.ts'
 import './art.css'
 import './cards.css'
 const rules = `<h3>Return with £48</h3><p>Deliver wine, dyed cloth and a rig by their deadlines. In Cloth first the first two deadlines switch. The season lasts 30 days. Orders unload automatically when you dock.</p>
@@ -140,7 +141,14 @@ mount({
   step,
   board,
   panel,
-  animate: animateCards,
+  animate(action) {
+    const cards = animateCards(action)
+    const vessel = animateShip(action)
+    return () => {
+      vessel?.()
+      cards?.()
+    }
+  },
   rules,
   modes: { standard: 'Wine first', cloth: 'Cloth first' },
   top: (s) => {

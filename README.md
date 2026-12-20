@@ -14,7 +14,7 @@ Use Node.js 22.18 or later. From the repository root, run `npm ci` and `npm run 
 
 Tap a card to lift it. The red arrow shows the outward trade and the teal arrow shows the return trade. Trade or pass to add a port to the route. Tap the Pilot and mark up to two cards in hand to discard with it. Tap a pile to inspect its contents, or **Orders** for deadlines and prices.
 
-At the Exchange, tapping a charter pays for it immediately. At home, **Add a card** reserves a purchase until **Shuffle & deal**. The new card is dealt first. Reduced motion skips card movement and keeps the same deal.
+At the Exchange, tapping a charter pays for it immediately. At home, **Add a card** reserves a purchase until **Shuffle & deal**. The new card is dealt first. The ship follows the plotted course, including any ports passed automatically on the return. You can play your next card while it sails. Reduced motion places the cards and ship directly in their final positions.
 
 Progress saves locally after each action. **New game** replaces the current save and lets you enter a deal number from 0 to 4294967295 or leave it blank. The opening deck is fixed. The number controls the subsequent shuffles. Repeat the same actions to reproduce the same draws.
 
@@ -28,9 +28,9 @@ The Pages workflow builds and tests pushes to `main` and supports a manual run. 
 
 ## Artwork
 
-The eleven port labels and the sailing routes share a 390 by 260 coordinate system on the chart. The card faces use the same islands as the chart. Crew and cargo symbols come from the stock sheet, and the card backs carry the ship from the app icon.
+The eleven port labels and the sailing routes share a 390 by 260 coordinate system on the chart. The card faces use the same islands as the chart. The Pilot card and the sailing ship share the illustrated brig in `public/art/brig.webp`. Cargo symbols come from the stock sheet, and the card backs carry the ship from the app icon.
 
-The service worker caches the illustrations in `public/art/` for offline play. The production build checks the Apple touch icon, browser icon, manifest icons, launch screens and their cache entries before deployment.
+The service worker caches the illustrations in `public/art/` for offline play. The production build checks the Apple touch icon, browser icon, manifest icons, launch screens, illustrations and their cache entries before deployment.
 
 ## Verify the rules
 
