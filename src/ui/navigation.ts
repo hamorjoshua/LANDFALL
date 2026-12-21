@@ -21,8 +21,9 @@ const buoys: Record<string, [number, number]> = {
   c: [279, 54],
   d: [102, 105],
   e: [84, 161],
-  f: [181, 147],
-  g: [260, 132],
+  // The channel between Weavers and Station runs just below the island's rocks.
+  f: [185, 147],
+  g: [260, 147],
   r1: [271, 154],
   r2: [257, 124],
   r3: [276, 94],
@@ -49,29 +50,34 @@ const buoys: Record<string, [number, number]> = {
   v: [50, 153],
   w: [37, 78],
   x: [105, 121],
-  y: [98, 126],
+  y: [99, 123],
   z: [89, 134],
   a1: [112, 108],
   a2: [121, 99],
   a3: [173, 88],
-  a4: [238, 142],
+  a4: [238, 147],
   a5: [257, 69],
   a6: [172, 122],
   a7: [96, 142],
   a8: [170, 104],
   a9: [78, 136],
+  // Round the southern point of Dyehouse without doubling back from Vineyard.
+  a10: [109, 182],
+  a11: [136, 183],
 }
 const sea = { ...berths, ...buoys }
+// Keep courses stable as charters open. Reserve the shores of all
+// eleven ports, including the Weavers' islet, even before they are in play.
 const shore: [number, number, number, number][] = [
-  [58, 109, 49, 24],
-  [39, 36, 40, 26],
+  [54, 109, 50, 28],
+  [39, 36, 49, 39],
   [138, 42, 47, 33],
   [220, 62, 47, 31],
   [320, 42, 47, 25],
-  [139, 136, 40, 29],
-  [213, 112, 42, 24],
+  [136, 145, 46, 34],
+  [216, 118, 53, 28],
   [332, 126, 45, 33],
-  [235, 176, 43, 33],
+  [240, 184, 51, 36],
   [350, 205, 45, 31],
   [51, 203, 58, 42],
 ]

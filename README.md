@@ -30,6 +30,8 @@ The Pages workflow builds and tests pushes to `main` and supports a manual run. 
 
 Seven overlapping paper strips form the sea. They drift sideways and rise at different rates while the islands, routes and tap targets stay in the same 390 by 260 chart coordinates. The sea stays mounted between plays so a tap never resets the tide. Reduce Motion stops the sea, the rocking ship and the fold and deal animations.
 
+The 2 by 4 sheet `shores.webp` supplies the headlands, terraces and cliffs beneath the ports. Sailmaker and Mill open on existing shores. Weavers adds a small island in the middle channel. When changing the coast in `src/ui/art.ts`, check the shipping lanes in `src/ui/navigation.ts` so the ship and dotted routes stay in the water.
+
 The 4 by 3 sheets `islands.webp` and `stock.webp` contain the harbour models and cargo. The 4 by 4 sheet `faces.webp` contains close-up portraits and the compass back. The ship sails independently using `brig.webp`. The order of these sheets is defined in `src/ui/art.ts`. Open a new game to see the harbours unfold. On the opening hand, play Vineyard and pass, then make a barrel at the Cooperage to see the timber token flip over.
 
 The service worker caches the illustrations in `public/art/` for offline play. The production build checks the Apple touch icon, browser icon, manifest icons, launch screens, illustrations and their cache entries before deployment.

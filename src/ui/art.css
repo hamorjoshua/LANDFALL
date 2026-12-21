@@ -207,6 +207,17 @@ button.link {
   container-type: inline-size;
   box-shadow: inset 0 2px 8px #07314563;
 }
+.shores {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  filter: drop-shadow(0.5px 2px 1px #012d3daf);
+}
+.shores i {
+  position: absolute;
+  background: url('/art/shores.webp') var(--x) var(--y) / 200% 400% no-repeat;
+}
 .chart .port-hit,
 .chart .port-tag {
   width: max-content;

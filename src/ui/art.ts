@@ -32,11 +32,31 @@ const quays: Record<string, [number, number, number]> = {
   L: [345, 230, 63],
 }
 
-// The face illustrations are a 4 × 4 print sheet. Both transparent sheets
-// (port models and cargo) have four columns and three rows.
-function tile(index: number, rows: number) {
-  return `--x:${((index % 4) * 100) / 3}%;--y:${(Math.floor(index / 4) * 100) / (rows - 1)}%`
+// Faces, port models and cargo have four columns. The wider shores have two.
+function tile(index: number, rows: number, columns = 4) {
+  return `--x:${((index % columns) * 100) / (columns - 1)}%;--y:${(Math.floor(index / columns) * 100) / (rows - 1)}%`
 }
+
+// Shore rectangles use the same chart as the quays. Let the outer headlands
+// run off the map so the edges read as part of a larger coast.
+function shore(index: number, x: number, y: number, width: number, height: number) {
+  return `<i style="left:${x / 3.9}%;top:${y / 2.6}%;width:${width / 3.9}%;height:${height / 2.6}%;${tile(index, 4, 2)}"></i>`
+}
+
+const coastline = [
+  shore(0, -26, 152, 139, 100), // Home
+  shore(6, -63, -42, 154, 117), // Sailmaker
+  shore(5, 86, 10, 103, 66), // Timber
+  shore(1, 271, -10, 162, 92), // Cooperage
+  shore(4, 172, 47, 100, 54), // Exchange
+  shore(2, -16, 72, 106, 68), // Vineyard
+  shore(4, 101, 115, 75, 62), // Dyehouse
+  shore(3, 288, 79, 158, 90), // Fleece
+  shore(6, 194, 153, 91, 70), // Station
+  shore(1, 295, 148, 137, 126), // Mill
+].join('')
+// The Weavers' islet unfolds with its charter in the central channel.
+const weavers = shore(4, 179, 104, 79, 43)
 
 export function vignette(id: string) {
   return `<span class="vignette" aria-hidden="true" style="${tile('PGFNVTCDMLSXA'.indexOf(id), 4)}"></span>`
@@ -92,7 +112,9 @@ export function board(s: State) {
         : `<div class="port-tag ${paint}" ${style}>${mark}</div>`
     })
     .join('')
-  return `<div class="chart" data-journey="${journey}" data-position="${position}"><svg class="course" viewBox="0 0 390 260" role="img" aria-label="Trade chart. Moored at ${ports[here] || 'Home'}">
+  return `<div class="chart" data-journey="${journey}" data-position="${position}">
+ <div class="shores" aria-hidden="true">${coastline}${s.cards.includes('M') ? weavers : ''}</div>
+ <svg class="course" viewBox="0 0 390 260" role="img" aria-label="Trade chart. Moored at ${ports[here] || 'Home'}">
  <g stroke-linecap="round" stroke-linejoin="round" fill="none">${lines}</g>${stops}</svg>
  ${tags}${ship(journey, position, s.phase === 'back')}</div>`
 }
