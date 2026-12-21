@@ -301,7 +301,6 @@ button.link {
 .chart .brig > image {
   filter: drop-shadow(1px 1.4px 0.8px #002b38ba);
 }
-.chart .wake,
 .chart .ripples {
   filter: drop-shadow(0.3px 0.85px 0.5px #002536a3);
 }

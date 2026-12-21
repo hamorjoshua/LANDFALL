@@ -1,4 +1,4 @@
-import { wake, waterline } from './foam.ts'
+import { waterline } from './foam.ts'
 import { bearing, berths, crossings } from './navigation.ts'
 
 export function ship(journey: string, position: number, returning: boolean) {
@@ -29,7 +29,6 @@ function sail(chart: HTMLElement, from: number, to: number) {
   const ship = chart.querySelector<SVGSVGElement>('.ship')!
   const hull = ship.querySelector<SVGGElement>('.vessel')!
   const rig = ship.querySelector<SVGGElement>('.rig')!
-  const trail = chart.querySelector<SVGPathElement>('.wake')!
   const bow = ship.querySelector<SVGGElement>('.bow')!
   const stern = ship.querySelector<SVGGElement>('.stern')!
   const paths = chart.querySelectorAll<SVGPathElement>('[data-course]')
@@ -61,16 +60,12 @@ function sail(chart: HTMLElement, from: number, to: number) {
     const dx = ahead.x - aft.x
     const facing = Math.abs(dx) > 5 ? Math.sign(dx) : legAt(distance).direction
     const roll = (ahead.y - aft.y) * 0.16 * Math.sin(Math.PI * t)
-    const position = `translate(${p.x} ${p.y})`
-    hull.setAttribute('transform', position)
-    trail.setAttribute('transform', position)
+    hull.setAttribute('transform', `translate(${p.x} ${p.y})`)
     rig.setAttribute('transform', `scale(${facing} 1) rotate(${roll})`)
     // Slide the rigid paper curls apart as the ship gains speed.
     const speed = 4 * t * (1 - t) * Math.min(1, (5 * length) / duration)
     bow.setAttribute('transform', `translate(${3.8 * speed} ${-1.2 * speed}) rotate(${-2 * speed})`)
     stern.setAttribute('transform', `translate(${-5 * speed} ${-0.8 * speed})`)
-    trail.setAttribute('d', t < 1 ? wake(at, distance) : '')
-    trail.style.opacity = String(Math.min(0.84, distance / 18, 4 * (1 - t)))
     if (t < 1) requestAnimationFrame(frame)
     else ship.classList.remove('underway')
   }

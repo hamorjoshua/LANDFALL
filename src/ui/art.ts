@@ -93,14 +93,6 @@ export function board(s: State) {
     })
     .join('')
   return `<div class="chart" data-journey="${journey}" data-position="${position}"><svg class="course" viewBox="0 0 390 260" role="img" aria-label="Trade chart. Moored at ${ports[here] || 'Home'}">
- <g stroke-linecap="round" stroke-linejoin="round" fill="none">${lines}</g>
- <defs>
-   <radialGradient id="wake-tint" gradientUnits="userSpaceOnUse" cx="0" cy="7" r="36" gradientTransform="scale(1 .78)">
-     <stop stop-color="#fff7de"/>
-     <stop offset=".55" stop-color="#d2ebe0"/>
-     <stop offset="1" stop-color="#76c5c5" stop-opacity="0"/>
-   </radialGradient>
- </defs>
- <path class="wake" fill="url(#wake-tint)"/>${stops}</svg>
+ <g stroke-linecap="round" stroke-linejoin="round" fill="none">${lines}</g>${stops}</svg>
  ${tags}${ship(journey, position, s.phase === 'back')}</div>`
 }
