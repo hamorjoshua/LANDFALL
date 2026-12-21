@@ -1,3 +1,4 @@
+import { wake, waterline } from './foam.ts'
 import { bearing, berths, crossings } from './navigation.ts'
 
 export function ship(journey: string, position: number, returning: boolean) {
@@ -12,40 +13,15 @@ export function ship(journey: string, position: number, returning: boolean) {
           ? bearing(port, journey[position - 1]!)
           : bearing(journey[position - 1]!, port)
   return `<svg class="ship" viewBox="0 0 390 260" aria-hidden="true">
-    <path class="wake" fill="none" stroke="#fffce2" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="10 3 5 2"/>
     <g class="vessel" transform="translate(${x} ${y})">
-      <ellipse cy=".5" rx="18" ry="3.1" fill="#063c43" opacity=".58"/>
-      <path class="ripples" d="M-19 0q6-2 11 0t12 0t14 0M-14 2q6 2 12 .6t14 0" stroke="#9de4db" fill="none" stroke-width="1.3" stroke-linecap="round"/>
       <g class="rig" transform="scale(${facing} 1)">
-        <image class="brig" href="./art/brig.webp" x="-20" y="-38" width="42" height="42"/>
-        <path d="M-16 0q4 1.5 8 .4M-4 .9q5 1.3 11-.8q4-1.5 6-.6" stroke="#fffce7" stroke-width="1.25" stroke-linecap="round" fill="none"/>
+        <g class="brig">
+          <image href="./art/brig.webp" x="-20" y="-38" width="42" height="42"/>
+          ${waterline}
+        </g>
       </g>
     </g>
   </svg>`
-}
-
-type Point = { x: number; y: number }
-
-// A pair of widening ribbons follow the water the hull actually crossed. Draw
-// behind the keel so the wake bends around the islands along with the ship.
-function foam(at: (d: number) => Point, distance: number) {
-  let d = ''
-  for (const side of [-1, 1]) {
-    let last = at(distance)
-    for (let offset = 3; offset <= Math.min(distance, 42); offset += 3) {
-      const p = at(distance - offset)
-      const dx = last.x - p.x,
-        dy = last.y - p.y
-      const spread = (side * (1 + offset * 0.2)) / (Math.hypot(dx, dy) || 1)
-      d +=
-        (offset === 3 ? 'M' : 'L') +
-        (p.x + dy * spread).toFixed(1) +
-        ',' +
-        (p.y - dx * spread).toFixed(1)
-      last = p
-    }
-  }
-  return d
 }
 
 function sail(chart: HTMLElement, from: number, to: number) {
@@ -53,7 +29,9 @@ function sail(chart: HTMLElement, from: number, to: number) {
   const ship = chart.querySelector<SVGSVGElement>('.ship')!
   const hull = ship.querySelector<SVGGElement>('.vessel')!
   const rig = ship.querySelector<SVGGElement>('.rig')!
-  const wake = ship.querySelector<SVGPathElement>('.wake')!
+  const trail = chart.querySelector<SVGPathElement>('.wake')!
+  const bow = ship.querySelector<SVGGElement>('.bow')!
+  const stern = ship.querySelector<SVGGElement>('.stern')!
   const paths = chart.querySelectorAll<SVGPathElement>('[data-course]')
   const outward = to > from
   let length = 0
@@ -83,10 +61,16 @@ function sail(chart: HTMLElement, from: number, to: number) {
     const dx = ahead.x - aft.x
     const facing = Math.abs(dx) > 5 ? Math.sign(dx) : legAt(distance).direction
     const roll = (ahead.y - aft.y) * 0.16 * Math.sin(Math.PI * t)
-    hull.setAttribute('transform', `translate(${p.x} ${p.y})`)
+    const position = `translate(${p.x} ${p.y})`
+    hull.setAttribute('transform', position)
+    trail.setAttribute('transform', position)
     rig.setAttribute('transform', `scale(${facing} 1) rotate(${roll})`)
-    wake.setAttribute('d', t < 1 ? foam(at, distance) : '')
-    wake.style.opacity = String(Math.min(0.88, 5 * t, 5 * (1 - t)))
+    // Slide the rigid paper curls apart as the ship gains speed.
+    const speed = 4 * t * (1 - t) * Math.min(1, (5 * length) / duration)
+    bow.setAttribute('transform', `translate(${3.8 * speed} ${-1.2 * speed}) rotate(${-2 * speed})`)
+    stern.setAttribute('transform', `translate(${-5 * speed} ${-0.8 * speed})`)
+    trail.setAttribute('d', t < 1 ? wake(at, distance) : '')
+    trail.style.opacity = String(Math.min(0.84, distance / 18, 4 * (1 - t)))
     if (t < 1) requestAnimationFrame(frame)
     else ship.classList.remove('underway')
   }

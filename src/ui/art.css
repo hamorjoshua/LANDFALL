@@ -298,8 +298,12 @@ button.link {
   z-index: 1;
   pointer-events: none;
 }
-.chart .brig {
+.chart .brig > image {
   filter: drop-shadow(1px 1.4px 0.8px #002b38ba);
+}
+.chart .wake,
+.chart .ripples {
+  filter: drop-shadow(0.3px 0.85px 0.5px #002536a3);
 }
 .inventory {
   background: var(--grain), #0d4261;
@@ -369,8 +373,11 @@ button.trade.trade {
     transform-origin: 0 0;
     animation: heave 3.4s ease-in-out infinite;
   }
-  .ripples {
+  .ripples use {
     animation: tide 2.6s ease-in-out infinite;
+  }
+  .stern use {
+    animation-delay: -1s;
   }
 }
 @keyframes heave {
@@ -385,12 +392,10 @@ button.trade.trade {
 @keyframes tide {
   0%,
   100% {
-    opacity: 0.59;
-    transform: scaleX(0.83);
+    transform: translate(-0.65px, 0.28px);
   }
   50% {
-    opacity: 1;
-    transform: scaleX(1.1);
+    transform: translate(0.85px, -0.35px);
   }
 }
 @media (max-width: 365px) {
