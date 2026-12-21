@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { initial, ports, step, supports } from '../src/engine/index.ts'
 import { bearing, berths, crossings, positionOf, tracks } from '../src/ui/navigation.ts'
+import { ship } from '../src/ui/ship.ts'
 
 test('Every port has a course from home and to every other port', () => {
   const calls = Object.keys(ports).filter((k) => !supports.includes(k))
@@ -48,4 +49,14 @@ test('The ship retraces every leg, including ports skipped by a forced pass', ()
   assert.deepEqual(tracks(s.route), outbound)
   assert.deepEqual(move('depart'), [])
   assert.deepEqual(tracks(s.route), [])
+})
+
+test('The ship turns for home with only the brig artwork on its layer', () => {
+  for (const returning of [false, true]) {
+    const vessel = ship('HVC', 2, returning)
+    assert.ok(vessel.includes(`scale(${returning ? -1 : 1} 1)`))
+    assert.equal(vessel.match(/<image\b/g)?.length, 1)
+    assert.match(vessel, /href="\.\/art\/brig\.webp"/)
+    assert.doesNotMatch(vessel, /<(?:path|use|ellipse)\b/)
+  }
 })

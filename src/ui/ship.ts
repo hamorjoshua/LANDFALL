@@ -1,4 +1,3 @@
-import { waterline } from './foam.ts'
 import { bearing, berths, crossings } from './navigation.ts'
 
 export function ship(journey: string, position: number, returning: boolean) {
@@ -15,10 +14,7 @@ export function ship(journey: string, position: number, returning: boolean) {
   return `<svg class="ship" viewBox="0 0 390 260" aria-hidden="true">
     <g class="vessel" transform="translate(${x} ${y})">
       <g class="rig" transform="scale(${facing} 1)">
-        <g class="brig">
-          <image href="./art/brig.webp" x="-20" y="-38" width="42" height="42"/>
-          ${waterline}
-        </g>
+        <image class="brig" href="./art/brig.webp" x="-20" y="-38" width="42" height="42"/>
       </g>
     </g>
   </svg>`
@@ -29,8 +25,6 @@ function sail(chart: HTMLElement, from: number, to: number) {
   const ship = chart.querySelector<SVGSVGElement>('.ship')!
   const hull = ship.querySelector<SVGGElement>('.vessel')!
   const rig = ship.querySelector<SVGGElement>('.rig')!
-  const bow = ship.querySelector<SVGGElement>('.bow')!
-  const stern = ship.querySelector<SVGGElement>('.stern')!
   const paths = chart.querySelectorAll<SVGPathElement>('[data-course]')
   const outward = to > from
   let length = 0
@@ -62,10 +56,6 @@ function sail(chart: HTMLElement, from: number, to: number) {
     const roll = (ahead.y - aft.y) * 0.16 * Math.sin(Math.PI * t)
     hull.setAttribute('transform', `translate(${p.x} ${p.y})`)
     rig.setAttribute('transform', `scale(${facing} 1) rotate(${roll})`)
-    // Slide the rigid paper curls apart as the ship gains speed.
-    const speed = 4 * t * (1 - t) * Math.min(1, (5 * length) / duration)
-    bow.setAttribute('transform', `translate(${3.8 * speed} ${-1.2 * speed}) rotate(${-2 * speed})`)
-    stern.setAttribute('transform', `translate(${-5 * speed} ${-0.8 * speed})`)
     if (t < 1) requestAnimationFrame(frame)
     else ship.classList.remove('underway')
   }
